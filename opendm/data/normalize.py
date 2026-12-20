@@ -117,9 +117,11 @@ class RunningStats:
         """Adjust histograms when min or max changes."""
         for i in range(len(self._histograms)):
             old_edges = self._bin_edges[i]
-            new_edges = np.linspace(
-                self._min[i], self._max[i], self._num_quantile_bins + 1
-            )
+            lower = min(old_edges[0], self._min[i])
+            upper = max(old_edges[-1], self._max[i])
+            if lower == old_edges[0] and upper == old_edges[-1]:
+                continue
+            new_edges = np.linspace(lower, upper, self._num_quantile_bins + 1)
 
             # Redistribute the existing histogram counts to the new bins
             new_hist, _ = np.histogram(
