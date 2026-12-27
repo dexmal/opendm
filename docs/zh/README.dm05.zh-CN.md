@@ -1,16 +1,25 @@
-# OpenDM · DM0.5
+# OpenDM (DM0.5)
 
-[OpenDM 首页](README.zh-CN.md) · [English](README.dm05.md) · 简体中文
+![DM0.5](../image/header-zh.png)
 
-![DM0.5](docs/image/header-zh.png)
+<p align="center">
+  <a href="https://www.dexmal.com/blog/dm0.5/index.html"><img src="https://img.shields.io/badge/📖-Tech_Blog-blue" alt="Tech Blog"></a>
+  <a href="https://huggingface.co/collections/Dexmal/dm05"><img src="https://img.shields.io/badge/%F0%9F%A4%97-Hugging%20Face-yellow" alt="Hugging Face"></a>
+  <a href="https://www.modelscope.cn/collections/Dexmal/DM05"><img src="https://img.shields.io/badge/%F0%9F%A4%96-ModelScope-624AFF" alt="ModelScope"></a>
+  <a href="https://maas.dexmal.com/"><img src="https://img.shields.io/badge/MaaS-Online-brightgreen.svg" alt="MaaS"></a>
+  <a href="https://github.com/dexmal/opendm/tree/v0.1.0"><img src="https://img.shields.io/badge/Release-v0.1.0-lightgrey.svg" alt="v0.1.0"></a>
+  <a href="#许可"><img src="https://img.shields.io/badge/License-Apache--2.0-blue.svg" alt="License"></a>
+</p>
 
-[技术博客](https://www.dexmal.com/blog/dm0.5/index.html) · [Hugging Face](https://huggingface.co/collections/Dexmal/dm05) · [ModelScope](https://www.modelscope.cn/collections/Dexmal/DM05) · [v0.1.0 版本快照](https://github.com/dexmal/opendm/tree/v0.1.0)
+<p align="center">
+  <a href="../../README.zh-CN.md">OpenDM 首页</a> | <a href="../en/README.dm05.md">English</a> | 简体中文
+</p>
+
+## 简介
 
 DM0.5 是 Dexmal 面向开放世界机器人控制发布的视觉-语言-动作模型（VLA）。它继承了 DM0 的原生具身建模路线，并进一步面向开放指令、长程任务、动态干扰和多机器人本体控制进行系统升级。
 
 OpenDM 提供 DM0.5 的模型权重、训练与推理脚本、数据注册示例和评测流程，便于研究者和开发者进行持续训练、微调、评测和部署。
-
-[快速开始](#快速开始) · [推理](#推理) · [训练与微调](#训练) · [使用指南](#使用指南)
 
 ## Benchmark 结果
 
@@ -29,7 +38,7 @@ OpenDM 提供 DM0.5 的模型权重、训练与推理脚本、数据注册示例
   <tbody>
     <tr>
       <td rowspan="12"><strong>Simulated Tasks</strong></td>
-      <td><strong><a href="docs/zh/dm05_libero.md">LIBERO</a></strong></td>
+      <td><strong><a href="dm05_libero.md">LIBERO</a></strong></td>
       <td><strong>SR</strong></td>
       <td align="right"><strong>99.0%</strong></td>
       <td align="right">94.4%</td>
@@ -37,7 +46,7 @@ OpenDM 提供 DM0.5 的模型权重、训练与推理脚本、数据注册示例
       <td align="right">97.0%</td>
     </tr>
     <tr>
-      <td rowspan="2"><strong><a href="docs/zh/dm05_robotwin2.md">RoboTwin2.0</a></strong></td>
+      <td rowspan="2"><strong><a href="dm05_robotwin2.md">RoboTwin2.0</a></strong></td>
       <td><strong>Clean</strong></td>
       <td align="right"><strong>93.6%</strong></td>
       <td align="right">65.9%</td>
@@ -52,7 +61,7 @@ OpenDM 提供 DM0.5 的模型权重、训练与推理脚本、数据注册示例
       <td align="right">-</td>
     </tr>
     <tr>
-      <td rowspan="3"><strong><a href="docs/zh/dm05_vla_arena.md">VLA-Arena</a></strong></td>
+      <td rowspan="3"><strong><a href="dm05_vla_arena.md">VLA-Arena</a></strong></td>
       <td><strong>L0</strong></td>
       <td align="right"><strong>89.0%</strong></td>
       <td align="right">82.3%</td>
@@ -74,7 +83,7 @@ OpenDM 提供 DM0.5 的模型权重、训练与推理脚本、数据注册示例
       <td align="right">-</td>
     </tr>
     <tr>
-      <td rowspan="2"><strong><a href="docs/zh/dm05_robodojo.md">RoboDojo-Sim</a></strong></td>
+      <td rowspan="2"><strong><a href="dm05_robodojo.md">RoboDojo-Sim</a></strong></td>
       <td><strong>Score</strong></td>
       <td align="right"><strong>24.90</strong></td>
       <td align="right">3.48</td>
@@ -119,7 +128,7 @@ OpenDM 提供 DM0.5 的模型权重、训练与推理脚本、数据注册示例
     </tr>
     <tr>
       <td rowspan="2"><strong>Real-World Tasks</strong></td>
-      <td rowspan="2"><strong><a href="docs/zh/dm05_robochallenge.md">RoboChallenge<br>Table30V2</a></strong></td>
+      <td rowspan="2"><strong><a href="dm05_robochallenge.md">RoboChallenge<br>Table30V2</a></strong></td>
       <td><strong>Score</strong></td>
       <td align="right"><strong>54.42</strong></td>
       <td align="right">-</td>
@@ -146,7 +155,7 @@ OpenDM 提供 DM0.5 的模型权重、训练与推理脚本、数据注册示例
 | DM05-libero | 用于 LIBERO 评测的 DM0.5 微调模型 | [🤗 Hugging Face](https://huggingface.co/Dexmal/DM05-libero) / [🤖 ModelScope](https://modelscope.cn/models/Dexmal/DM05-libero) |
 | DM05-robotwin2 | 用于 RoboTwin2.0 评测的 DM0.5 微调模型 | [🤗 Hugging Face](https://huggingface.co/Dexmal/DM05-robotwin2) / [🤖 ModelScope](https://modelscope.cn/models/Dexmal/DM05-robotwin2) |
 | DM05-SO101-Pick-Cube | 用于 SO101 评测的 DM0.5 微调模型 | [🤗 Hugging Face](https://huggingface.co/Dexmal/DM05-SO101-Pick-Cube) / [🤖 ModelScope](https://modelscope.cn/models/Dexmal/DM05-SO101-Pick-Cube) |
-| DM05-VLA-Arena | 用于 VLA-Arena 评测的 DM0.5 微调模型 | [训练与评测](docs/zh/dm05_vla_arena.md) / [🤖 ModelScope](https://modelscope.cn/models/Dexmal/DM05-Vla-Arena) |
+| DM05-VLA-Arena | 用于 VLA-Arena 评测的 DM0.5 微调模型 | [训练与评测](dm05_vla_arena.md) / [🤖 ModelScope](https://modelscope.cn/models/Dexmal/DM05-Vla-Arena) |
 | DM05-Table30v2 | 用于 RoboChallenge Table 30 v2 评测的 DM0.5 模型集合 | [🤗 Hugging Face](https://huggingface.co/collections/Dexmal/dm05-table30v2) / [🤖 ModelScope](https://www.modelscope.cn/collections/Dexmal/DM05-Table30v2) |
 | DM05-MEM-Robodojo-Sim | 用于 RoboDojo-Sim 中 ARX X5 双臂操作任务的 DM0.5 微调模型 | [🤗 Hugging Face](https://huggingface.co/Dexmal/DM05-MEM-Robodojo-Sim) / [🤖 ModelScope](https://modelscope.cn/models/Dexmal/DM05-MEM-Robodojo-Sim) |
 
@@ -268,9 +277,9 @@ script/dm05_launcher.sh \
 
 该示例使用三路图像输入和 14 维 state/action。不同机器人 profile、HTTP 请求字段、
 微调模型启动命令、fast backend 配置、运行约束和问题排查参考
-[DM05 推理指南](docs/zh/dm05_inference.md)。
+[DM05 推理指南](dm05_inference.md)。
 新的接入方优先使用 `/v1/infer`。旧的 `/process_frame` multipart 接口仍作为 legacy 兼容路径保留，但会逐步被替换。
-通用 VLM benchmark 可以使用兼容 OpenAI 的 [`/v1/chat/completions` 多模态对话接口](docs/zh/dm05_inference.md#vlm-chat-completions-接口)。
+通用 VLM benchmark 可以使用兼容 OpenAI 的 [`/v1/chat/completions` 多模态对话接口](dm05_inference.md#vlm-chat-completions-接口)。
 
 ### 一键准备 Fast 产物：Prefix MLP 使用 FP8
 
@@ -300,13 +309,13 @@ Fast 会自动复用兼容的 prepared 产物。准备工具当前必须显式�
 `--prefix-mlp-precision fp8`，尚不提供仅 BF16 的准备模式；普通 BF16 fast 推理无需执行
 这项校准。旧命令 `prepare_fast_fp8` 保留为默认选择 FP8 的兼容入口。
 校准数据格式、直接使用数据集、RoboTwin2 和当前 1024 token 限制，见
-[一键准备与校准指南](docs/zh/dm05_prefix_mlp_fp8.md#一键准备)。
+[一键准备与校准指南](dm05_prefix_mlp_fp8.md#一键准备)。
 
 ## 训练
 
 ### 数据准备
 
-按照 OpenDM [数据使用指南](docs/zh/data.md)准备数据文件并注册数据集，并确保训练命令中的 `--data-config.dataset-name` 与实际注册的数据集名称一致。
+按照 OpenDM [数据使用指南](data.md)准备数据文件并注册数据集，并确保训练命令中的 `--data-config.dataset-name` 与实际注册的数据集名称一致。
 
 训练脚本通过 `--data-config.dataset-name` 指定数据集名称。启动训练前，需要先在项目数据注册表中注册对应数据集。建议参考已有的 `opendm/dataset/demo.py`，复制一份新的数据集配置文件，例如 `opendm/dataset/my_robot.py`，然后修改数据集名称、数据路径、图像字段和状态描述。
 
@@ -409,40 +418,40 @@ W&B 是可选功能，只有传入项目名称时才会启用。OpenDM 已包含
 
 ## DM05 SFT 与自定义数据微调
 
-建议先使用内置 demo 数据和 `playground/dm05_sft_demo.py` 跑通一次完整的 DM05 SFT 流程，熟悉数据格式、归一化统计、训练、推理和服务验证后，再替换为自己的机器人数据进行 SFT。参考 [DM05 SFT 与验证指南](docs/zh/dm05_finetuning.md)。DM05-MEM 的 demo SFT 入口为 `playground/dm05_mem_sft_demo.py`，参考 [DM05-MEM SFT 与验证指南](docs/zh/dm05_mem_sft.md)。
+建议先使用内置 demo 数据和 `playground/dm05_sft_demo.py` 跑通一次完整的 DM05 SFT 流程，熟悉数据格式、归一化统计、训练、推理和服务验证后，再替换为自己的机器人数据进行 SFT。参考 [DM05 SFT 与验证指南](dm05_finetuning.md)。DM05-MEM 的 demo SFT 入口为 `playground/dm05_mem_sft_demo.py`，参考 [DM05-MEM SFT 与验证指南](dm05_mem_sft.md)。
 
 ## Benchmark 微调参考流程
 
-如需端到端微调 DM05，可以参考 benchmark 微调指南，其中包含数据准备、SFT 训练和 benchmark 评测。推理服务统一参考 [DM05 推理指南](docs/zh/dm05_inference.md)。
+如需端到端微调 DM05，可以参考 benchmark 微调指南，其中包含数据准备、SFT 训练和 benchmark 评测。推理服务统一参考 [DM05 推理指南](dm05_inference.md)。
 
-- LIBERO：[DM05 LIBERO 训练与评测指南](docs/zh/dm05_libero.md)
-- RoboTwin2.0：[DM05 RoboTwin2.0 训练与评测指南](docs/zh/dm05_robotwin2.md)
-- VLA-Arena：[DM05 VLA-Arena 训练与评测指南](docs/zh/dm05_vla_arena.md)
-- RoboDojo-Sim：[DM05 RoboDojo-Sim 训练与评测指南](docs/zh/dm05_robodojo.md)
-- SO101：[DM05 SO101 LoRA 训练指南](docs/zh/dm05_so101_lora_training.md)
-- RoboChallenge Table 30 v2：[DM05 RoboChallenge Table 30 v2 推理指南](docs/zh/dm05_robochallenge.md)
+- LIBERO：[DM05 LIBERO 训练与评测指南](dm05_libero.md)
+- RoboTwin2.0：[DM05 RoboTwin2.0 训练与评测指南](dm05_robotwin2.md)
+- VLA-Arena：[DM05 VLA-Arena 训练与评测指南](dm05_vla_arena.md)
+- RoboDojo-Sim：[DM05 RoboDojo-Sim 训练与评测指南](dm05_robodojo.md)
+- SO101：[DM05 SO101 LoRA 训练指南](dm05_so101_lora_training.md)
+- RoboChallenge Table 30 v2：[DM05 RoboChallenge Table 30 v2 推理指南](dm05_robochallenge.md)
 
 ## 使用指南
 
 - 下载模型：参考[模型](#模型)或访问 [Dexmal Hugging Face](https://huggingface.co/Dexmal)
-- 查看真机配置改动：参考 [AgileX COBOT Magic 与 DOS-W1 机型改动说明](docs/zh/robot_platforms.md)
-- 准备数据：参考 [OpenDM 数据使用指南](docs/zh/data.md)
-- 启动推理服务：参考 [DM05 推理指南](docs/zh/dm05_inference.md)
-- 使用 demo 或自有数据进行 DM05 SFT：参考[DM05 SFT 与验证指南](docs/zh/dm05_finetuning.md)
-- 使用 demo 数据进行 DM05-MEM SFT：参考[DM05-MEM SFT 与验证指南](docs/zh/dm05_mem_sft.md)
-- Benchmark 训练和评测：参考[DM05 LIBERO 训练与评测指南](docs/zh/dm05_libero.md)、[DM05 RoboTwin2.0 训练与评测指南](docs/zh/dm05_robotwin2.md)、[DM05 RoboDojo-Sim 训练与评测指南](docs/zh/dm05_robodojo.md)和[DM05 RoboChallenge Table 30 v2 推理指南](docs/zh/dm05_robochallenge.md)；LoRA SFT 参考[DM05 LIBERO LoRA 训练](docs/zh/dm05_libero_lora_training.md)和[DM05 SO101 LoRA 训练指南](docs/zh/dm05_so101_lora_training.md)
+- 查看真机配置改动：参考 [AgileX COBOT Magic 与 DOS-W1 机型改动说明](robot_platforms.md)
+- 准备数据：参考 [OpenDM 数据使用指南](data.md)
+- 启动推理服务：参考 [DM05 推理指南](dm05_inference.md)
+- 使用 demo 或自有数据进行 DM05 SFT：参考[DM05 SFT 与验证指南](dm05_finetuning.md)
+- 使用 demo 数据进行 DM05-MEM SFT：参考[DM05-MEM SFT 与验证指南](dm05_mem_sft.md)
+- Benchmark 训练和评测：参考[DM05 LIBERO 训练与评测指南](dm05_libero.md)、[DM05 RoboTwin2.0 训练与评测指南](dm05_robotwin2.md)、[DM05 RoboDojo-Sim 训练与评测指南](dm05_robodojo.md)和[DM05 RoboChallenge Table 30 v2 推理指南](dm05_robochallenge.md)；LoRA SFT 参考[DM05 LIBERO LoRA 训练](dm05_libero_lora_training.md)和[DM05 SO101 LoRA 训练指南](dm05_so101_lora_training.md)
 
-历史动态见 [OpenDM 首页](README.zh-CN.md)的「最新动态」。
+历史动态见 [OpenDM 首页](../../README.zh-CN.md)的「最新动态」。
 
 ## 社区与支持
 
 - 了解更多 Dexmal 产品与模型动态，请访问 [Dexmal 官网](https://www.dexmal.com/)。
 - 获取 DM 模型权重，请访问 [Dexmal Hugging Face](https://huggingface.co/Dexmal)。
 - 如果你在使用中遇到问题，欢迎通过 [GitHub Issues](https://github.com/dexmal/opendm/issues) 反馈。
-- 如需进一步沟通，也可以扫描[微信二维码](docs/image/wechat.jpeg)与我们联系。
+- 如需进一步沟通，也可以扫描[微信二维码](../image/wechat.jpeg)与我们联系。
 
 我们将持续开放更多模型权重、技术文档和示例。如果这个项目对你有帮助，欢迎在 GitHub 上给我们一颗星 [![GitHub](https://img.shields.io/github/stars/dexmal/opendm?color=5B5BD6)](https://github.com/dexmal/opendm)，你的支持是我们前进的动力。
 
 ## 许可
 
-本项目采用 [Apache-2.0 许可证](LICENSE)。
+本项目采用 [Apache-2.0 许可证](../../LICENSE)。

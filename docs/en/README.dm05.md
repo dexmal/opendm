@@ -1,16 +1,25 @@
-# OpenDM · DM0.5
+# OpenDM (DM0.5)
 
-[OpenDM home](README.md) · English · [简体中文](README.dm05.zh-CN.md)
+![DM0.5](../image/header.png)
 
-![DM0.5](docs/image/header.png)
+<p align="center">
+  <a href="https://www.dexmal.com/blog/dm0.5/index_en.html"><img src="https://img.shields.io/badge/📖-Tech_Blog-blue" alt="Tech Blog"></a>
+  <a href="https://huggingface.co/collections/Dexmal/dm05"><img src="https://img.shields.io/badge/%F0%9F%A4%97-Hugging%20Face-yellow" alt="Hugging Face"></a>
+  <a href="https://www.modelscope.cn/collections/Dexmal/DM05"><img src="https://img.shields.io/badge/%F0%9F%A4%96-ModelScope-624AFF" alt="ModelScope"></a>
+  <a href="https://maas.dexmal.com/"><img src="https://img.shields.io/badge/MaaS-Online-brightgreen.svg" alt="MaaS"></a>
+  <a href="https://github.com/dexmal/opendm/tree/v0.1.0"><img src="https://img.shields.io/badge/Release-v0.1.0-lightgrey.svg" alt="v0.1.0"></a>
+  <a href="#license"><img src="https://img.shields.io/badge/License-Apache--2.0-blue.svg" alt="License"></a>
+</p>
 
-[Tech Blog](https://www.dexmal.com/blog/dm0.5/index_en.html) · [Hugging Face](https://huggingface.co/collections/Dexmal/dm05) · [ModelScope](https://www.modelscope.cn/collections/Dexmal/DM05) · [v0.1.0 snapshot](https://github.com/dexmal/opendm/tree/v0.1.0)
+<p align="center">
+  <a href="../../README.md">OpenDM Home</a> | English | <a href="../zh/README.dm05.zh-CN.md">简体中文</a>
+</p>
+
+## Introduction
 
 DM0.5 is Dexmal's Vision-Language-Action model (VLA) for open-world robot control. It builds on the native embodied modeling approach introduced by DM0, with systematic upgrades for open-ended instructions, long-horizon tasks, dynamic disturbances, and multi-embodiment robot control.
 
 OpenDM provides DM0.5 model weights, training and inference scripts, dataset registration examples, and evaluation workflows for researchers and developers to train, fine-tune, evaluate, and deploy the model.
-
-[Quick Start](#quick-start) · [Inference](#inference) · [Training & SFT](#training) · [Guides](#guides)
 
 ## Benchmark Results
 
@@ -29,7 +38,7 @@ OpenDM provides DM0.5 model weights, training and inference scripts, dataset reg
   <tbody>
     <tr>
       <td rowspan="12"><strong>Simulated Tasks</strong></td>
-      <td><strong><a href="docs/en/dm05_libero.md">LIBERO</a></strong></td>
+      <td><strong><a href="dm05_libero.md">LIBERO</a></strong></td>
       <td><strong>SR</strong></td>
       <td align="right"><strong>99.0%</strong></td>
       <td align="right">94.4%</td>
@@ -37,7 +46,7 @@ OpenDM provides DM0.5 model weights, training and inference scripts, dataset reg
       <td align="right">97.0%</td>
     </tr>
     <tr>
-      <td rowspan="2"><strong><a href="docs/en/dm05_robotwin2.md">RoboTwin2.0</a></strong></td>
+      <td rowspan="2"><strong><a href="dm05_robotwin2.md">RoboTwin2.0</a></strong></td>
       <td><strong>Clean</strong></td>
       <td align="right"><strong>93.6%</strong></td>
       <td align="right">65.9%</td>
@@ -52,7 +61,7 @@ OpenDM provides DM0.5 model weights, training and inference scripts, dataset reg
       <td align="right">-</td>
     </tr>
     <tr>
-      <td rowspan="3"><strong><a href="docs/en/dm05_vla_arena.md">VLA-Arena</a></strong></td>
+      <td rowspan="3"><strong><a href="dm05_vla_arena.md">VLA-Arena</a></strong></td>
       <td><strong>L0</strong></td>
       <td align="right"><strong>89.0%</strong></td>
       <td align="right">82.3%</td>
@@ -74,7 +83,7 @@ OpenDM provides DM0.5 model weights, training and inference scripts, dataset reg
       <td align="right">-</td>
     </tr>
     <tr>
-      <td rowspan="2"><strong><a href="docs/en/dm05_robodojo.md">RoboDojo-Sim</a></strong></td>
+      <td rowspan="2"><strong><a href="dm05_robodojo.md">RoboDojo-Sim</a></strong></td>
       <td><strong>Score</strong></td>
       <td align="right"><strong>24.90</strong></td>
       <td align="right">3.48</td>
@@ -119,7 +128,7 @@ OpenDM provides DM0.5 model weights, training and inference scripts, dataset reg
     </tr>
     <tr>
       <td rowspan="2"><strong>Real-World Tasks</strong></td>
-      <td rowspan="2"><strong><a href="docs/en/dm05_robochallenge.md">RoboChallenge<br>Table30V2</a></strong></td>
+      <td rowspan="2"><strong><a href="dm05_robochallenge.md">RoboChallenge<br>Table30V2</a></strong></td>
       <td><strong>Score</strong></td>
       <td align="right"><strong>54.42</strong></td>
       <td align="right">-</td>
@@ -273,11 +282,11 @@ script/dm05_launcher.sh \
 ```
 
 This example uses three images and a 14-dimensional state/action. See the
-[DM05 Inference Guide](docs/en/dm05_inference.md) for robot profile selection,
+[DM05 Inference Guide](dm05_inference.md) for robot profile selection,
 HTTP request fields, fine-tuned checkpoint commands, fast backend setup,
 runtime constraints, and troubleshooting.
 Use `/v1/infer` for new integrations. The older `/process_frame` multipart API remains available as a legacy compatibility path and will be phased out over time.
-General VLM benchmarks can use the OpenAI-compatible [`/v1/chat/completions` multimodal chat API](docs/en/dm05_inference.md#vlm-chat-completions-api).
+General VLM benchmarks can use the OpenAI-compatible [`/v1/chat/completions` multimodal chat API](dm05_inference.md#vlm-chat-completions-api).
 
 ### Prepare Fast Artifacts with Prefix MLP FP8
 
@@ -308,14 +317,14 @@ Fast automatically reuses compatible prepared artifacts. The preparation CLI
 currently requires `--prefix-mlp-precision fp8`; it has no BF16-only preparation
 mode. Ordinary BF16 fast inference does not require this calibration step.
 The old `prepare_fast_fp8` command remains a compatible alias with FP8 selected.
-See the [preparation and calibration guide](docs/en/dm05_prefix_mlp_fp8.md#one-command-preparation)
+See the [preparation and calibration guide](dm05_prefix_mlp_fp8.md#one-command-preparation)
 for input formats, dataset inputs, RoboTwin2, and the current 1024-token limit.
 
 ## Training
 
 ### Data Preparation
 
-Prepare data files and register the dataset according to the OpenDM [Data Guide](docs/en/data.md). Make sure `--data-config.dataset-name` in the training command matches the registered dataset name.
+Prepare data files and register the dataset according to the OpenDM [Data Guide](data.md). Make sure `--data-config.dataset-name` in the training command matches the registered dataset name.
 
 The training script selects a dataset through `--data-config.dataset-name`. Before training, register your dataset in the project dataset registry. We recommend using an existing file such as `opendm/dataset/demo.py` as a reference, then creating a new dataset config file such as `opendm/dataset/my_robot.py` and updating the dataset name, data paths, image keys, and state description.
 
@@ -418,40 +427,40 @@ Training logs will include data loading, model initialization, loss values, and 
 
 ## DM05 SFT with Demo and Custom Data
 
-Start by running a complete DM05 SFT workflow with the built-in demo data and `playground/dm05_sft_demo.py`. After you are familiar with the data format, normalization statistics, training, inference, and service validation flow, replace the demo dataset with your own robot data for SFT. See [DM05 SFT and Validation Guide](docs/en/dm05_finetuning.md). For DM05-MEM demo SFT, use `playground/dm05_mem_sft_demo.py` and see the [DM05-MEM SFT and Validation Guide](docs/en/dm05_mem_sft.md).
+Start by running a complete DM05 SFT workflow with the built-in demo data and `playground/dm05_sft_demo.py`. After you are familiar with the data format, normalization statistics, training, inference, and service validation flow, replace the demo dataset with your own robot data for SFT. See [DM05 SFT and Validation Guide](dm05_finetuning.md). For DM05-MEM demo SFT, use `playground/dm05_mem_sft_demo.py` and see the [DM05-MEM SFT and Validation Guide](dm05_mem_sft.md).
 
 ## Benchmark Fine-Tuning Reference
 
-Use the benchmark fine-tuning guides as end-to-end references for data preparation, SFT training, and benchmark evaluation. Start the service with the [DM05 Inference Guide](docs/en/dm05_inference.md).
+Use the benchmark fine-tuning guides as end-to-end references for data preparation, SFT training, and benchmark evaluation. Start the service with the [DM05 Inference Guide](dm05_inference.md).
 
-- LIBERO: [DM05 LIBERO Training and Evaluation Guide](docs/en/dm05_libero.md)
-- RoboTwin2.0: [DM05 RoboTwin2.0 Training and Evaluation Guide](docs/en/dm05_robotwin2.md)
-- VLA-Arena: [DM05 VLA-Arena Training and Evaluation Guide](docs/en/dm05_vla_arena.md)
-- RoboDojo-Sim: [DM05 RoboDojo-Sim Training and Evaluation Guide](docs/en/dm05_robodojo.md)
-- SO101: [DM05 SO101 LoRA Training Guide](docs/en/dm05_so101_lora_training.md)
-- RoboChallenge Table 30 v2: [DM05 RoboChallenge Table 30 v2 Inference Guide](docs/en/dm05_robochallenge.md)
+- LIBERO: [DM05 LIBERO Training and Evaluation Guide](dm05_libero.md)
+- RoboTwin2.0: [DM05 RoboTwin2.0 Training and Evaluation Guide](dm05_robotwin2.md)
+- VLA-Arena: [DM05 VLA-Arena Training and Evaluation Guide](dm05_vla_arena.md)
+- RoboDojo-Sim: [DM05 RoboDojo-Sim Training and Evaluation Guide](dm05_robodojo.md)
+- SO101: [DM05 SO101 LoRA Training Guide](dm05_so101_lora_training.md)
+- RoboChallenge Table 30 v2: [DM05 RoboChallenge Table 30 v2 Inference Guide](dm05_robochallenge.md)
 
 ## Guides
 
 - Download models: see [Models](#models) or visit [Dexmal Hugging Face](https://huggingface.co/Dexmal).
-- Review physical robot changes: see the [AgileX COBOT Magic and DOS-W1 Modification Guide](docs/en/robot_platforms.md).
-- Prepare data: see the [OpenDM Data Guide](docs/en/data.md).
-- Start inference service: see the [DM05 Inference Guide](docs/en/dm05_inference.md).
-- DM05 SFT with demo or custom data: see [DM05 SFT and Validation Guide](docs/en/dm05_finetuning.md).
-- DM05-MEM SFT with demo data: see [DM05-MEM SFT and Validation Guide](docs/en/dm05_mem_sft.md).
-- Benchmark training and evaluation: see the [DM05 LIBERO Training and Evaluation Guide](docs/en/dm05_libero.md), [DM05 RoboTwin2.0 Training and Evaluation Guide](docs/en/dm05_robotwin2.md), [DM05 RoboDojo-Sim Training and Evaluation Guide](docs/en/dm05_robodojo.md), and [DM05 RoboChallenge Table 30 v2 Inference Guide](docs/en/dm05_robochallenge.md); for LoRA SFT, see [DM05 LIBERO LoRA Training](docs/en/dm05_libero_lora_training.md) and [DM05 SO101 LoRA Training Guide](docs/en/dm05_so101_lora_training.md).
+- Review physical robot changes: see the [AgileX COBOT Magic and DOS-W1 Modification Guide](robot_platforms.md).
+- Prepare data: see the [OpenDM Data Guide](data.md).
+- Start inference service: see the [DM05 Inference Guide](dm05_inference.md).
+- DM05 SFT with demo or custom data: see [DM05 SFT and Validation Guide](dm05_finetuning.md).
+- DM05-MEM SFT with demo data: see [DM05-MEM SFT and Validation Guide](dm05_mem_sft.md).
+- Benchmark training and evaluation: see the [DM05 LIBERO Training and Evaluation Guide](dm05_libero.md), [DM05 RoboTwin2.0 Training and Evaluation Guide](dm05_robotwin2.md), [DM05 RoboDojo-Sim Training and Evaluation Guide](dm05_robodojo.md), and [DM05 RoboChallenge Table 30 v2 Inference Guide](dm05_robochallenge.md); for LoRA SFT, see [DM05 LIBERO LoRA Training](dm05_libero_lora_training.md) and [DM05 SO101 LoRA Training Guide](dm05_so101_lora_training.md).
 
-See News on the [OpenDM homepage](README.md) for release history.
+See News on the [OpenDM homepage](../../README.md) for release history.
 
 ## Community and Support
 
 - Learn more about Dexmal products and model updates on the [Dexmal website](https://www.dexmal.com/).
 - Get DM model weights from [Dexmal Hugging Face](https://huggingface.co/Dexmal).
 - If you encounter issues, please report them through [GitHub Issues](https://github.com/dexmal/opendm/issues).
-- For further discussion, scan the [WeChat QR code](docs/image/wechat.jpeg) to contact us.
+- For further discussion, scan the [WeChat QR code](../image/wechat.jpeg) to contact us.
 
 We will continue to release more model weights, technical documentation, and examples. If this project is helpful to you, please consider giving us a star on GitHub [![GitHub](https://img.shields.io/github/stars/dexmal/opendm?color=5B5BD6)](https://github.com/dexmal/opendm). Your support helps us move forward.
 
 ## License
 
-This project is licensed under the [Apache-2.0](LICENSE).
+This project is licensed under the [Apache-2.0](../../LICENSE).

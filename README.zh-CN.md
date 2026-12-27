@@ -3,7 +3,7 @@
 ![DM1-Flash：迈向灵巧智能](docs/image/dm1-flash-header-zh.jpg)
 
 <p align="center">
-  <a href="docs/paper/DM1-Flash-Towards-Dexterous-Intelligence.pdf"><img src="https://img.shields.io/badge/%F0%9F%93%84-Paper-b31b1b" alt="Paper"></a>
+  <a href="https://dexmal.github.io/opendm/paper/DM1-Flash-Towards-Dexterous-Intelligence.pdf"><img src="https://img.shields.io/badge/%F0%9F%93%84-Paper-b31b1b" alt="Paper"></a>
   <a href="https://www.dexmal.com/blog/dm1-flash"><img src="https://img.shields.io/badge/📖-Tech_Blog-blue" alt="Tech Blog"></a>
   <a href="https://huggingface.co/Dexmal/DM1-Flash"><img src="https://img.shields.io/badge/%F0%9F%A4%97-Hugging%20Face-yellow" alt="Hugging Face"></a>
   <a href="https://www.modelscope.cn/models/Dexmal/Dexmal-DM1-Flash"><img src="https://img.shields.io/badge/%F0%9F%A4%96-ModelScope-624AFF" alt="ModelScope"></a>
@@ -20,11 +20,11 @@
 **DM1-Flash** 是我们推出的 50 亿参数轻量级机器人基础模型，在单一策略中统一推理与灵巧操作。我们将示范动作与其背后的推理过程配对，让模型同时学习*做什么*和*怎么动*。DM1-Flash 能读懂场景中的文字，通过推理规划多步操作，精确执行动作，并根据视觉反馈纠正错误。统一的动作表示使模型能够在不同构型的机器人之间实现零样本迁移。同一模型支持两种模式：Thinking 模式下先进行显式推理再生成动作，Non-Thinking 模式下直接生成动作以降低延迟。
 
 > [!NOTE]
-> 如果你正在使用 **DM0.5**，可以前往 [DM0.5 使用文档](README.dm05.zh-CN.md) 查看模型权重、推理与 SFT 指南，或直接查看 [v0.1.0 版本快照](https://github.com/dexmal/opendm/tree/v0.1.0)。
+> 如果你正在使用 **DM0.5**，可以前往 [DM0.5 使用文档](docs/zh/README.dm05.zh-CN.md) 查看模型权重、推理与 SFT 指南，或直接查看 [v0.1.0 版本快照](https://github.com/dexmal/opendm/tree/v0.1.0)。
 
 ## 🔥 最新动态
 
-- [2026-12-28] 🚀 **DM1-Flash 正式发布！** 50 亿参数轻量化机器人基础模型，在单一策略中统一推理思考（Thinking）与跨机型灵巧操作。欢迎阅读 [DM1-Flash: Towards Dexterous Intelligence](docs/paper/DM1-Flash-Towards-Dexterous-Intelligence.pdf)，或查看[技术博客](https://www.dexmal.com/blog/dm1-flash)、[评测结果](#评测结果)与[快速开始](#快速开始)。
+- [2026-12-28] 🚀 **DM1-Flash 正式发布！** 50 亿参数轻量化机器人基础模型，在单一策略中统一推理思考（Thinking）与跨机型灵巧操作。欢迎阅读 [DM1-Flash: Towards Dexterous Intelligence](https://dexmal.github.io/opendm/paper/DM1-Flash-Towards-Dexterous-Intelligence.pdf)，或查看[技术博客](https://www.dexmal.com/blog/dm1-flash)、[评测结果](#评测结果)与[快速开始](#快速开始)。
 - [2026-10-12] 更新 [RoboTwin2.0 SFT 配置](playground/dm05_robotwin2.py)，新增多任务加权采样、原生 14 维 state/action 归一化补齐、task/subtask prompt 处理。
 - [2026-10-06] 🤗 **DM0.5 已成为 Hugging Face LeRobot 官方支持的模型之一！** 此次集成将 DM0.5 带入 LeRobot 生态，方便更多机器人研究者和开发者使用。欢迎参考 [LeRobot 使用指南](https://huggingface.co/docs/lerobot/main/en/dm05) 开始体验。
 - [2026-09-23] 已在 XPolicyLab 开源 [OpenDM policy](https://github.com/XPolicyLab/XPolicyLab/tree/main/policy/OpenDM)，提供 RoboDojo 数据转换、基于 DM05-MEM 的 memory SFT，以及已发布 DM05-MEM-Robodojo-Sim 模型的仿真评测流程。
@@ -151,7 +151,7 @@
 | --- | --- | --- |
 | DM1-Flash | 50 亿参数的轻量级机器人基础模型，在单一策略中统一推理与跨机型灵巧操作 | [🤗 Hugging Face](https://huggingface.co/Dexmal/DM1-Flash) / [🤖 ModelScope](https://www.modelscope.cn/models/Dexmal/Dexmal-DM1-Flash) |
 | DM1-Flash-LocoManiLab | 在 LocoManiLab 上经监督微调（SFT）的 DM1-Flash，用于 Unitree G1 人形机器人的移动操作 | [🤗 Hugging Face](https://huggingface.co/Dexmal/DM1-Flash-LocoManiLab) / [🤖 ModelScope](https://www.modelscope.cn/models/Dexmal/DM1-Flash-LocoManiLab) |
-| DM0.5 | 通用 VLA 基础模型（更多微调权重见 [DM0.5 使用文档](README.dm05.zh-CN.md)） | [🤗 Hugging Face](https://huggingface.co/collections/Dexmal/dm05) / [🤖 ModelScope](https://www.modelscope.cn/collections/Dexmal/DM05) |
+| DM0.5 | 通用 VLA 基础模型（更多微调权重见 [DM0.5 使用文档](docs/zh/README.dm05.zh-CN.md)） | [🤗 Hugging Face](https://huggingface.co/collections/Dexmal/dm05) / [🤖 ModelScope](https://www.modelscope.cn/collections/Dexmal/DM05) |
 
 ## 快速开始
 
