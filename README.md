@@ -3,6 +3,7 @@
 ![DM1-Flash: Towards Dexterous Intelligence](docs/image/dm1-flash-header.jpg)
 
 <p align="center">
+  <a href="docs/paper/DM1-Flash-Towards-Dexterous-Intelligence.pdf"><img src="https://img.shields.io/badge/%F0%9F%93%84-Paper-b31b1b" alt="Paper"></a>
   <a href="https://www.dexmal.com/blog/dm1-flash"><img src="https://img.shields.io/badge/📖-Tech_Blog-blue" alt="Tech Blog"></a>
   <a href="https://huggingface.co/Dexmal/DM1-Flash"><img src="https://img.shields.io/badge/%F0%9F%A4%97-Hugging%20Face-yellow" alt="Hugging Face"></a>
   <a href="https://www.modelscope.cn/models/Dexmal/Dexmal-DM1-Flash"><img src="https://img.shields.io/badge/%F0%9F%A4%96-ModelScope-624AFF" alt="ModelScope"></a>
@@ -23,7 +24,7 @@
 
 ## 🔥 News
 
-- [2026-12-28] 🚀 **DM1-Flash is officially released!** A 5B robot foundation model unifying Thinking and dexterous manipulation across robot embodiments. Read the [technical report](https://www.dexmal.com/blog/dm1-flash), and see [Benchmark Results](#benchmark-results) and [Quick Start](#quick-start).
+- [2026-12-28] 🚀 **DM1-Flash is officially released!** A 5B robot foundation model unifying Thinking and dexterous manipulation across robot embodiments. Read [DM1-Flash: Towards Dexterous Intelligence](docs/paper/DM1-Flash-Towards-Dexterous-Intelligence.pdf), or explore the [tech blog](https://www.dexmal.com/blog/dm1-flash), [Benchmark Results](#benchmark-results), and [Quick Start](#quick-start).
 - [2026-10-12] Updated the [RoboTwin2.0 SFT recipe](playground/dm05_robotwin2.py) with weighted multi-task sampling, native 14D state/action normalization followed by padding, task/subtask prompt handling.
 - [2026-10-06] 🤗 **DM0.5 is now officially supported in Hugging Face LeRobot!** This integration brings DM0.5 to the LeRobot ecosystem, making it more accessible to the robotics community. Get started with the [LeRobot guide](https://huggingface.co/docs/lerobot/main/en/dm05).
 - [2026-09-23] Open-sourced the [OpenDM policy](https://github.com/XPolicyLab/XPolicyLab/tree/main/policy/OpenDM) in XPolicyLab, including RoboDojo data conversion, DM05-MEM memory SFT, and simulation evaluation of the released DM05-MEM-Robodojo-Sim model.
@@ -149,7 +150,7 @@ Zero-shot scores (0&ndash;100, higher is better) across 13 public vision-languag
 | Model | Description | Checkpoint |
 | --- | --- | --- |
 | DM1-Flash | 5B lightweight robot foundation model unifying reasoning and cross-embodiment dexterous manipulation | [🤗 Hugging Face](https://huggingface.co/Dexmal/DM1-Flash) / [🤖 ModelScope](https://www.modelscope.cn/models/Dexmal/Dexmal-DM1-Flash) |
-| DM1-Flash-LocoManiLab | LocoManiLab fine-tuned (SFT) DM1-Flash model for Unitree G1 humanoid mobile manipulation | [🤗 Hugging Face](https://huggingface.co/Dexmal/DM1-Flash-LocoManiLab) |
+| DM1-Flash-LocoManiLab | LocoManiLab fine-tuned (SFT) DM1-Flash model for Unitree G1 humanoid mobile manipulation | [🤗 Hugging Face](https://huggingface.co/Dexmal/DM1-Flash-LocoManiLab) / [🤖 ModelScope](https://www.modelscope.cn/models/Dexmal/DM1-Flash-LocoManiLab) |
 | DM0.5 | Generalist VLA model (see [DM0.5 documentation](README.dm05.md) for fine-tuned checkpoints) | [🤗 Hugging Face](https://huggingface.co/collections/Dexmal/dm05) / [🤖 ModelScope](https://www.modelscope.cn/collections/Dexmal/DM05) |
 
 ## Quick Start
