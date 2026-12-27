@@ -1,11 +1,11 @@
 # OpenDM
 
-![DM0.5](docs/image/header-zh.png)
+![DM1-Flash：迈向灵巧智能](docs/image/dm1-flash-header-zh.jpg)
 
 <p align="center">
-  <a href="https://www.dexmal.com/blog/dm0.5/index.html"><img src="https://img.shields.io/badge/📖-Tech_Blog-blue" alt="Tech Blog"></a>
-  <a href="https://huggingface.co/collections/Dexmal/dm05"><img src="https://img.shields.io/badge/%F0%9F%A4%97-Hugging%20Face-yellow" alt="Hugging Face"></a>
-  <a href="https://www.modelscope.cn/collections/Dexmal/DM05"><img src="https://img.shields.io/badge/%F0%9F%A4%96-ModelScope-624AFF" alt="ModelScope"></a>
+  <a href="https://www.dexmal.com/blog/dm1-flash"><img src="https://img.shields.io/badge/📖-Tech_Blog-blue" alt="Tech Blog"></a>
+  <a href="https://huggingface.co/Dexmal/DM1-Flash"><img src="https://img.shields.io/badge/%F0%9F%A4%97-Hugging%20Face-yellow" alt="Hugging Face"></a>
+  <a href="https://www.modelscope.cn/models/Dexmal/Dexmal-DM1-Flash"><img src="https://img.shields.io/badge/%F0%9F%A4%96-ModelScope-624AFF" alt="ModelScope"></a>
   <a href="https://maas.dexmal.com/"><img src="https://img.shields.io/badge/MaaS-Online-brightgreen.svg" alt="MaaS"></a>
   <a href="#许可"><img src="https://img.shields.io/badge/License-Apache--2.0-blue.svg" alt="License"></a>
 </p>
@@ -14,19 +14,25 @@
   <a href="README.md">English</a> | 简体中文
 </p>
 
-## 简介
+## DM1-Flash：迈向灵巧智能
 
-DM0.5 是 Dexmal 面向开放世界机器人控制发布的新一代视觉-语言-动作模型（VLA）。它继承了 DM0 的原生具身建模路线，并进一步面向开放指令、长程任务、动态干扰和多机器人本体控制进行系统升级。
+**DM1-Flash** 是我们推出的 50 亿参数轻量级机器人基础模型，在单一策略中统一推理与灵巧操作。我们将示范动作与其背后的推理过程配对，让模型同时学习*做什么*和*怎么动*。DM1-Flash 能读懂场景中的文字，通过推理规划多步操作，精确执行动作，并根据视觉反馈纠正错误。统一的动作表示使模型能够在不同构型的机器人之间实现零样本迁移。同一模型支持两种模式：Thinking 模式下先进行显式推理再生成动作，Non-Thinking 模式下直接生成动作以降低延迟。
 
-OpenDM 提供 DM0.5 的模型权重、训练与推理脚本、数据注册示例和评测流程，便于研究者和开发者进行持续训练、微调、评测和部署。
+> [!NOTE]
+> 如果你正在使用 **DM0.5**，可以前往 [DM0.5 使用文档](README.dm05.zh-CN.md) 查看模型权重、推理与 SFT 指南，或直接查看 [v0.1.0 版本快照](https://github.com/dexmal/opendm/tree/v0.1.0)。
 
 ## 🔥 最新动态
 
+- [2026-12-28] 🚀 **DM1-Flash 正式发布！** 50 亿参数轻量化机器人基础模型，在单一策略中统一推理思考（Thinking）与跨机型灵巧操作。阅读[技术报告](https://www.dexmal.com/blog/dm1-flash)，查看[评测结果](#评测结果)与[快速开始](#快速开始)。
 - [2026-10-12] 更新 [RoboTwin2.0 SFT 配置](playground/dm05_robotwin2.py)，新增多任务加权采样、原生 14 维 state/action 归一化补齐、task/subtask prompt 处理。
 - [2026-10-06] 🤗 **DM0.5 已成为 Hugging Face LeRobot 官方支持的模型之一！** 此次集成将 DM0.5 带入 LeRobot 生态，方便更多机器人研究者和开发者使用。欢迎参考 [LeRobot 使用指南](https://huggingface.co/docs/lerobot/main/en/dm05) 开始体验。
 - [2026-09-23] 已在 XPolicyLab 开源 [OpenDM policy](https://github.com/XPolicyLab/XPolicyLab/tree/main/policy/OpenDM)，提供 RoboDojo 数据转换、基于 DM05-MEM 的 memory SFT，以及已发布 DM05-MEM-Robodojo-Sim 模型的仿真评测流程。
 - [2026-09-15] 🏆 **KDDI Research 基于 DM0.5 微调的 VLA-DM0.5 模型登顶** [RoboChallenge Table30 V2](https://robochallenge.cn/) 榜单。
 - [2026-09-14] 🏆 **DM0.5 登顶** [RoboColiseum 四项能力榜单](https://robocoliseum.ai/leaderboard)，在指令遵循、空间推理、鲁棒性和通用操作四个维度均排名第一，是唯一包揽四榜第一的模型。
+
+<details>
+<summary>更早的 DM0.5 动态（2026-07 – 2026-08）</summary>
+
 - [2026-08-26] 发布 [DM05-MEM-Robodojo-Sim](https://huggingface.co/Dexmal/DM05-MEM-Robodojo-Sim)，面向 RoboDojo-Sim 中 ARX X5 双臂操作任务的微调模型，配套评测接入见 [XPolicyLab PR #101](https://github.com/XPolicyLab/XPolicyLab/pull/101)。
 - [2026-08-25] 🏆 **DM0.5 登顶** [RoboDojo-Sim](https://robodojo-benchmark.com/)，综合得分为 24.90，平均成功率为 19.34%，其中 Memory 维度领先优势最为显著。
 - [2026-08-03] 已发布 AgileX COBOT Magic 与 DOS-W1 的[真机机型改动说明](docs/zh/robot_platforms.md)，记录相机改动及机型名称映射。
@@ -34,416 +40,331 @@ OpenDM 提供 DM0.5 的模型权重、训练与推理脚本、数据注册示例
 - [2026-07-17] DM0.5 已开源 RoboTwin2.0 generalist 模型 checkpoint，以及基于 DM0.5 预训练模型的监督微调（SFT）代码。参考 [DM05 RoboTwin2.0 训练与评测指南](docs/zh/dm05_robotwin2.md)。
 - [2026-07-09] DM0.5 正式发布。更多模型细节请阅读[技术博客](https://www.dexmal.com/blog/dm0.5/index.html)。
 
+</details>
 
-## Benchmark 结果
+## 评测结果
 
-<table>
-  <thead>
-    <tr>
-      <th></th>
-      <th>Benchmark</th>
-      <th>Metric</th>
-      <th>DM0.5</th>
-      <th>Pi0</th>
-      <th>Pi0.5</th>
-      <th>GR00T-N1.7</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td rowspan="12"><strong>Simulated Tasks</strong></td>
-      <td><strong><a href="docs/zh/dm05_libero.md">LIBERO</a></strong></td>
-      <td><strong>SR</strong></td>
-      <td align="right"><strong>99.0%</strong></td>
-      <td align="right">94.4%</td>
-      <td align="right">96.9%</td>
-      <td align="right">97.0%</td>
-    </tr>
-    <tr>
-      <td rowspan="2"><strong><a href="docs/zh/dm05_robotwin2.md">RoboTwin2.0</a></strong></td>
-      <td><strong>Clean</strong></td>
-      <td align="right"><strong>93.6%</strong></td>
-      <td align="right">65.9%</td>
-      <td align="right">82.7%</td>
-      <td align="right">-</td>
-    </tr>
-    <tr>
-      <td><strong>Rand</strong></td>
-      <td align="right"><strong>93.3%</strong></td>
-      <td align="right">58.4%</td>
-      <td align="right">76.8%</td>
-      <td align="right">-</td>
-    </tr>
-    <tr>
-      <td rowspan="3"><strong><a href="docs/zh/dm05_vla_arena.md">VLA-Arena</a></strong></td>
-      <td><strong>L0</strong></td>
-      <td align="right"><strong>89.0%</strong></td>
-      <td align="right">82.3%</td>
-      <td align="right">64.3%</td>
-      <td align="right">-</td>
-    </tr>
-    <tr>
-      <td><strong>L1</strong></td>
-      <td align="right"><strong>53.6%</strong></td>
-      <td align="right">32.2%</td>
-      <td align="right">35.6%</td>
-      <td align="right">-</td>
-    </tr>
-    <tr>
-      <td><strong>L2</strong></td>
-      <td align="right"><strong>44.1%</strong></td>
-      <td align="right">11.4%</td>
-      <td align="right">24.5%</td>
-      <td align="right">-</td>
-    </tr>
-    <tr>
-      <td rowspan="2"><strong><a href="docs/zh/dm05_robodojo.md">RoboDojo-Sim</a></strong></td>
-      <td><strong>Score</strong></td>
-      <td align="right"><strong>24.90</strong></td>
-      <td align="right">3.48</td>
-      <td align="right">11.41</td>
-      <td align="right">2.85</td>
-    </tr>
-    <tr>
-      <td><strong>SR</strong></td>
-      <td align="right"><strong>19.34%</strong></td>
-      <td align="right">1.53%</td>
-      <td align="right">6.91%</td>
-      <td align="right">1.31%</td>
-    </tr>
-    <tr>
-      <td rowspan="4"><strong><a href="https://robocoliseum.ai/leaderboard">RoboColiseum</a></strong></td>
-      <td><strong>指令遵循</strong></td>
-      <td align="right"><strong>0.8444</strong></td>
-      <td align="right">0.368</td>
-      <td align="right">0.746</td>
-      <td align="right">0.646</td>
-    </tr>
-    <tr>
-      <td><strong>空间推理</strong></td>
-      <td align="right"><strong>0.6146</strong></td>
-      <td align="right">0.130</td>
-      <td align="right">0.356</td>
-      <td align="right">0.249</td>
-    </tr>
-    <tr>
-      <td><strong>鲁棒性</strong></td>
-      <td align="right"><strong>0.7344</strong></td>
-      <td align="right">0.313</td>
-      <td align="right">0.613</td>
-      <td align="right">0.538</td>
-    </tr>
-    <tr>
-      <td><strong>通用操作</strong></td>
-      <td align="right"><strong>0.637</strong></td>
-      <td align="right">0.347</td>
-      <td align="right">0.582</td>
-      <td align="right">0.438</td>
-    </tr>
-    <tr>
-      <td rowspan="2"><strong>Real-World Tasks</strong></td>
-      <td rowspan="2"><strong><a href="docs/zh/dm05_robochallenge.md">RoboChallenge<br>Table30V2</a></strong></td>
-      <td><strong>Score</strong></td>
-      <td align="right"><strong>54.42</strong></td>
-      <td align="right">-</td>
-      <td align="right">31.48</td>
-      <td align="right">-</td>
-    </tr>
-    <tr>
-      <td><strong>SR</strong></td>
-      <td align="right"><strong>43.0%</strong></td>
-      <td align="right">-</td>
-      <td align="right">14.3%</td>
-      <td align="right">-</td>
-    </tr>
-  </tbody>
-</table>
+除非另有说明，以下所有 **DM1-Flash** 评测结果均使用同一个 50 亿参数模型在 **Thinking** 模式下测得。
 
-点击表格中的 Benchmark 名称，可查看 DM05 在对应数据集下的训练、评测文档或评测接入。RoboDojo-Sim 榜单对应已发布的 [DM05-MEM-Robodojo-Sim](https://huggingface.co/Dexmal/DM05-MEM-Robodojo-Sim) generalist；链接中的指南是 `cover_blocks` 单任务微调参考，其中的训练配置不能直接用来复现表中分数。RoboColiseum 的分数是各任务子步骤完成分数按样本数加权后的平均值，以 0–1 小数展示，并非整项任务的原始成功率。
+### 公开机器人评测基准
+
+#### RoboChallenge Zero
+
+真机零样本操作基准（8 项任务，单臂与双臂各 4 项），对比 12 个模型的成功率与平均耗时。
+
+| 模型 | 成功率 &uarr; | 平均耗时 (s) &darr; |
+| :--- | ---: | ---: |
+| GPT-6.3 Astra | 70.00% | 754.35 |
+| Gemini 4 Neon | 62.50% | 1,373.66 |
+| Claude Opus 5.6 | 55.00% | 1,085.68 |
+| GPT-6.2 Astra | 55.00% | 370.95 |
+| GPT-6 Astra | 50.00% | 673.59 |
+| Claude Fable 5.2 | 50.00% | 1,000.05 |
+| **DM1-Flash (5B)** | **35.00%** | **166.13** |
+| Claude Opus 5.5 | 32.50% | 1,212.26 |
+| Qwen4-Max | 22.50% | 2,088.20 |
+| Kimi K3.1 Pro | 12.50% | 1,259.48 |
+| GLM-5.4 | 7.50% | 2,997.44 |
+| DeepSeek V4.1 Flash | 5.00% | 2,284.22 |
+
+#### RoboDojo-Sim
+
+仿真操作基准（42 项任务），同时对比零样本通用模型与针对该基准微调的机器人策略。破折号表示未报告该项结果。
+
+| 模型 | 评测方式 | 综合得分 &uarr; | 成功率 &uarr; |
+| :--- | :--- | ---: | ---: |
+| Claude Fable 5.2 | 零样本 | 64.90 | &mdash; |
+| **DM1-Flash (5B)** | **零样本** | **44.41** | **35.03%** |
+| Claude Opus 5.5 | 零样本 | 39.40 | &mdash; |
+| GPT-6 Astra | 零样本 | 28.97 | 22.48% |
+| Claude Fable 5.1 | 零样本 | 27.60 | &mdash; |
+| DeepSeek V4.1 Flash | 零样本 | 2.99 | 1.92% |
+| GPT-5.5 | 零样本 | 1.13 | 0.88% |
+| PhysBrain-1.5-VLA-3B | 基准微调 | 50.47 | 45.78% |
+| GigaBrain-0.8-WAM-Preview | 基准微调 | 45.38 | 39.43% |
+| WALL-WM-2.0-Preview | 基准微调 | 44.80 | 38.51% |
+| Era0 | 基准微调 | 43.80 | 38.58% |
+| WorldScape Policy 2.5-Preview | 基准微调 | 42.45 | 36.05% |
+| Motubrain 2.0 | 基准微调 | 41.28 | 33.91% |
+| DM0.5 | 基准微调 | 24.90 | 19.34% |
+| &pi;<sub>0.5</sub> | 基准微调 | 11.41 | 6.91% |
+
+#### LIBERO-PRO
+
+零样本 DM1-Flash 与针对 LIBERO 微调的机器人策略对比（40 项任务 × 5 类扰动，共 10,000 回合）。
+
+| 模型 | 评测方式 | 成功率 &uarr; |
+| :--- | :--- | ---: |
+| **DM1-Flash (5B)** | **零样本** | **75.14%** |
+| RageVLA n1 | 基准微调 | 73.00% |
+| GeoMerge-OPD | 基准微调 | 67.30% |
+| AT-RoPE | 基准微调 | 59.40% |
+| PreWAM | 基准微调 | 58.70% |
+| SafeRobo CPT | 基准微调 | 57.11% |
+| OpenWAM-&alpha; | 基准微调 | 55.71% |
+| Faster-WAM | 基准微调 | 54.50% |
+| &pi;<sub>0.5</sub> | 基准微调 | 53.20% |
+
+#### RoboLab
+
+零样本 DM1-Flash 与 RoboLab（120 项任务）官方 Leaderboard 各机器人策略的成功率对比。
+
+| 模型 | 评测方式 | 成功率 &uarr; |
+| :--- | :--- | ---: |
+| **DM1-Flash (5B)** | **零样本** | **61.25%** |
+| TG-WGI-RSI | Leaderboard | 61.00% |
+| FLUX-mimic-x | Leaderboard | 54.60% |
+| Lakeside | Leaderboard | 51.00% |
+| Cosmos3-Nano-Policy | Leaderboard | 36.80% |
+| &pi;<sub>0.5</sub> | Leaderboard | 28.00% |
+| DreamZero | Leaderboard | 25.70% |
+| &pi;<sub>0</sub>-FAST | Leaderboard | 15.50% |
+| GR00T N1.6 | Leaderboard | 7.20% |
+
+#### LocoManiLab（下游微调）
+
+在仿真 Unitree G1 人形机器人移动操作基准 LocoManiLab 上，对比各模型经监督微调（SFT）后的成功率。
+
+| 模型 | 策略泛化成功率 &uarr; | 域随机化成功率 &uarr; |
+| :--- | ---: | ---: |
+| [**DM1-Flash-LocoManiLab**](https://huggingface.co/Dexmal/DM1-Flash-LocoManiLab) | **50.26%** | **80.57%** |
+| XR-1 | 47.90% | 69.00% |
+| DM0.5 | 42.70% | 70.20% |
+| &pi;<sub>0.5</sub> | 36.50% | 60.50% |
+
+### 视觉语言理解与空间推理
+
+13 项公开视觉语言基准的零样本评测得分（0&ndash;100 分，越高越好）。计算总平均分时各项基准等权；13 项基准明细见[技术报告](https://www.dexmal.com/blog/dm1-flash)。
+
+| 能力维度 | DM1-Flash<br>(5B) | PhysBrain 1.5<br>(8B) | Hy-E-VLM-1.0<br>(30B-A3B) | Claude Fable 5.2<br>(High) | GPT-6.3 Astra<br>(High) | Gemini 4 Neon<br>(High) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 指代与可供性（5 项） | **77.78** | 76.88 | 73.56 | 66.65 | 82.10 | 83.92 |
+| 空间定位与放置（4 项） | **74.99** | 66.30 | 63.28 | 72.07 | 85.98 | 90.55 |
+| 三维空间推理（1 项） | **85.05** | 86.20 | 70.00 | 84.19 | 94.48 | 95.90 |
+| 通用视觉与具身问答（3 项） | **73.07** | 76.90 | 79.27 | 68.62 | 89.97 | 82.96 |
+| **13 项均值** | **76.39** | 74.35 | 71.44 | 70.12 | 86.06 | 86.66 |
 
 ## 模型
 
 | 模型 | 描述 | 权重地址 |
 | --- | --- | --- |
-| DM05 | 用于微调的 DM0.5 基础模型 | [🤗 Hugging Face](https://huggingface.co/Dexmal/DM05) / [🤖 ModelScope](https://modelscope.cn/models/Dexmal/DM05) |
-| DM05-libero | 用于 LIBERO 评测的 DM0.5 微调模型 | [🤗 Hugging Face](https://huggingface.co/Dexmal/DM05-libero) / [🤖 ModelScope](https://modelscope.cn/models/Dexmal/DM05-libero) |
-| DM05-robotwin2 | 用于 RoboTwin2.0 评测的 DM0.5 微调模型 | [🤗 Hugging Face](https://huggingface.co/Dexmal/DM05-robotwin2) / [🤖 ModelScope](https://modelscope.cn/models/Dexmal/DM05-robotwin2) |
-| DM05-SO101-Pick-Cube | 用于 SO101 评测的 DM0.5 微调模型 | [🤗 Hugging Face](https://huggingface.co/Dexmal/DM05-SO101-Pick-Cube) / [🤖 ModelScope](https://modelscope.cn/models/Dexmal/DM05-SO101-Pick-Cube) |
-| DM05-VLA-Arena | 用于 VLA-Arena 评测的 DM0.5 微调模型 | [训练与评测](docs/zh/dm05_vla_arena.md) / [🤖 ModelScope](https://modelscope.cn/models/Dexmal/DM05-Vla-Arena) |
-| DM05-Table30v2 | 用于 RoboChallenge Table 30 v2 评测的 DM0.5 模型集合 | [🤗 Hugging Face](https://huggingface.co/collections/Dexmal/dm05-table30v2) / [🤖 ModelScope](https://www.modelscope.cn/collections/Dexmal/DM05-Table30v2) |
-| DM05-MEM-Robodojo-Sim | 用于 RoboDojo-Sim 中 ARX X5 双臂操作任务的 DM0.5 微调模型 | [🤗 Hugging Face](https://huggingface.co/Dexmal/DM05-MEM-Robodojo-Sim) / [🤖 ModelScope](https://modelscope.cn/models/Dexmal/DM05-MEM-Robodojo-Sim) |
-
-模型下载示例：
-
-```bash
-huggingface-cli download Dexmal/DM05 --local-dir ./checkpoints/DM05
-```
+| DM1-Flash | 50 亿参数的轻量级机器人基础模型，在单一策略中统一推理与跨机型灵巧操作 | [🤗 Hugging Face](https://huggingface.co/Dexmal/DM1-Flash) / [🤖 ModelScope](https://www.modelscope.cn/models/Dexmal/Dexmal-DM1-Flash) |
+| DM1-Flash-LocoManiLab | 在 LocoManiLab 上经监督微调（SFT）的 DM1-Flash，用于 Unitree G1 人形机器人的移动操作 | [🤗 Hugging Face](https://huggingface.co/Dexmal/DM1-Flash-LocoManiLab) |
+| DM0.5 | 通用 VLA 基础模型（更多微调权重见 [DM0.5 使用文档](README.dm05.zh-CN.md)） | [🤗 Hugging Face](https://huggingface.co/collections/Dexmal/dm05) / [🤖 ModelScope](https://www.modelscope.cn/collections/Dexmal/DM05) |
 
 ## 快速开始
 
-推荐优先使用 Docker 准备运行环境，避免宿主机 CUDA、PyTorch、flash-attn 等依赖版本不一致。
+DM1-Flash 使用配套的开源推理框架 [**Dexinf**](https://github.com/dexmal/dexinf)。该框架基于 Rust 和 CUDA 实现，为多种机器人提供统一的 HTTP 接口。
 
 ### 环境要求
 
 ```text
 系统要求：
-Ubuntu 20.04 / 22.04
+Linux x86-64
 NVIDIA GPU
-NVIDIA Driver
+NVIDIA Driver（兼容 CUDA 12.8）
 Docker
 NVIDIA Container Toolkit
-Conda（可选）仅本地 pip 安装方式需要
+约 20 GiB 额外宿主内存（用于首次启动权重校验）
 
-推荐 GPU：
-RTX 4090, A100, H100, H20
-训练建议使用 8 卡，部署推理使用 1 卡即可
-在 RTX 4090 等显存较小的 GPU 上执行 Full SFT 时，FSDP 初始化阶段的显存峰值可能导致训练失败，建议采用 LoRA 微调。
+支持 GPU：
+NVIDIA GeForce RTX 4090、RTX PRO 6000 Blackwell 或 H100 80GB HBM3
 ```
 
-下面的基础环境只覆盖训练和 default backend 推理。fast backend 还需要单独安装
-TensorRT Python/runtime、Triton，以及支持 PyTorch FlexAttention 的环境。
+`serve-checkpoint` 会自动识别可见 GPU。以下示例已在 RTX 4090 上验证（本版在 H100 上仅验证了 GPU 自动识别）。
 
-### Docker 安装
+### 1. 拉取运行时并下载模型权重
+
+拉取 Dexinf 运行时镜像，并下载完整模型目录（包含权重、配置文件、tokenizer、chat template 与归一化统计文件）。[安装 Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/guides/cli)
 
 ```bash
-git clone https://github.com/dexmal/opendm.git
-cd opendm
-
-docker run -it --rm --gpus all --network host \
-  --name opendm \
-  --shm-size=16g \
-  -v "$PWD":/app/opendm \
-  -w /app/opendm \
-  dexmal/opendm:latest /bin/bash
-
-# 在容器内的 OpenDM 仓库根目录运行。
-conda activate opendm
-pip install -e .
+DEXINF_RUNTIME_IMAGE=dexmal/dexinf:runtime-0.1.0
+docker pull "$DEXINF_RUNTIME_IMAGE"
+hf download Dexmal/DM1-Flash --local-dir ./dm1-flash
+DM1_FLASH_DIR="$(realpath ./dm1-flash)"
 ```
 
-以上命令只会创建基础 OpenDM 环境。如果要使用
-`--inference-config.backend fast`，还需要继续安装下面的 fast backend 环境层。
+如果本机已有完整权重目录，直接将 `DM1_FLASH_DIR` 设为该目录的绝对路径即可。
 
-### 本地安装
+### 2. 启动推理服务
+
+请在同一个终端中运行以下命令：
 
 ```bash
-conda create -n opendm python=3.10 -y
-conda activate opendm
+docker run --pull=never --rm -d --name dexinf-dm1 --gpus 'device=0' \
+  -p 127.0.0.1:8000:8000 \
+  --mount type=bind,src="$DM1_FLASH_DIR",dst=/models/dm1-flash,readonly \
+  "$DEXINF_RUNTIME_IMAGE" serve-checkpoint --model /models/dm1-flash --candidate
 
-pip install torch torchvision \
-  --index-url https://download.pytorch.org/whl/cu128
-
-pip install ninja packaging
-MAX_JOBS=2 pip install flash-attn --no-build-isolation
-
-# 进入 OpenDM 仓库根目录。
-cd opendm
-pip install -e .
+curl -fsS --retry 60 --retry-all-errors --retry-delay 3 --retry-max-time 180 \
+  http://127.0.0.1:8000/ready
 ```
 
-### Fast Backend 环境层
+### 3. 发送推理请求
 
-上面的 Docker / 本地安装还不足以运行 `--inference-config.backend fast`。请在同一个
-`opendm` 环境中继续安装 fast 推理依赖层：
+默认使用 `POST /v1/infer`，在请求体里选择模式、机型和输出。下面两种写法使用权重目录 `examples/piperx/` 中的同一组合成观测。图像依次为头部、左腕、右腕。关节状态先左臂后右臂，每臂包含 6 个关节角（弧度）和夹爪开度（米）。
+
+**用 curl 发送 Multipart 请求**
 
 ```bash
-pip install -e ".[fast-infer]"
+(
+  cd "$DM1_FLASH_DIR/examples/piperx" &&
+  curl -fsS http://127.0.0.1:8000/v1/infer \
+    -F mode=no_cot -F robot_type=piperx -F output=tcp -F state_space=joint \
+    -F 'text=pick up the blue block' -F 'states=<states.json' \
+    -F image=@head.png -F image=@left.png -F image=@right.png
+)
 ```
 
-`fast-infer` extra 会安装 `onnx`、`triton==3.6.0` 和 `tensorrt`。Fast 启动不是“能用就
-加速、不能用就回退”的可选优化：OpenDM 会直接构建或加载 TensorRT vision engine，
-调用 Triton prefix/suffix kernels，并强制把 LLM attention backend 切到
-`flex_attention`。因此 TensorRT、Triton 和 PyTorch FlexAttention 支持都是 fast 推理
-的前置条件。
-
-启动 fast backend 前，先在当前环境确认：
+**用 Python 标准库发送 JSON 请求**
 
 ```bash
-python -c "import tensorrt"
-python -c "import triton"
-python -c "import torch.nn.attention.flex_attention"
+python3 - "$DM1_FLASH_DIR/examples/piperx" <<'PY'
+import base64
+import json
+import sys
+from pathlib import Path
+from urllib.request import Request, urlopen
+
+sample = Path(sys.argv[1])
+body = {
+    "mode": "no_cot",
+    "robot_type": "piperx",
+    "output": "tcp",
+    "state_space": "joint",
+    "text": "pick up the blue block",
+    "states": json.loads((sample / "states.json").read_text()),
+    "images": [
+        base64.b64encode((sample / name).read_bytes()).decode("ascii")
+        for name in ("head.png", "left.png", "right.png")
+    ],
+}
+request = Request("http://127.0.0.1:8000/v1/infer", data=json.dumps(body).encode(),
+                  headers={"Content-Type": "application/json"})
+with urlopen(request, timeout=60) as response:
+    result = json.load(response)
+print(json.dumps(result["actions"]))
+PY
 ```
 
-请使用提供 `torch.nn.attention.flex_attention` 的 PyTorch 版本，例如 `torch>=2.5`。
-没有可复用的 vision engine 时，每个 checkpoint / image layout 首次 fast 启动会先
-导出 ONNX 并构建 TensorRT engine。下文的离线准备可以提前提供这个 engine；服务启动时
-仍需完成配置好的 CUDA Graph profiles capture，之后 HTTP 服务才会就绪。
+读取 JSON 响应中的 `actions` 获取 50 步动作。PiperX 的 TCP 输出每步 14 个数值，左右臂的绝对目标分别以各自的基座坐标系表示。将 `mode` 改为 `cot` 可同时返回 `thinking` 和 `answer`。
 
-## 推理
+新接入建议使用 `POST /v1/infer`。保留 `/process_frame` 及原有机型专属接口，兼容已有客户端。
 
-下载 DM05 基础预训练模型后，可以使用 default backend 启动推理服务：
+<details>
+<summary>查看完整 HTTP 请求、机型配置与响应参数说明</summary>
+
+**请求体参数与默认值**
+
+| 字段 | 默认值 | 说明 |
+| --- | --- | --- |
+| `mode` | `no_cot` | `no_cot` 直接生成动作，`cot` 启用 Thinking。 |
+| `robot_type` | `piperx` | 见下方九种机型的相机顺序和状态维度。 |
+| `output` | `tcp` | `tcp` 返回绝对 TCP 目标。`joint` 要求关节输入，服务端通过 IK 生成关节指令。`eef` 要求原生 EEF 输入。 |
+| `state_space` | `joint` | 表示实测状态的坐标空间（`joint` 为实测关节、`tcp` 为规范接触位姿、`eef` 为原生末端位姿）。输出为 `eef` 时默认使用 `eef`；当关节与 TCP 输入维度相同时，建议显式传入。 |
+
+启动容器时可在镜像名前用 `-e` 设置 `DEXINF_DM1_DEFAULT_MODE`、`DEXINF_DM1_DEFAULT_ROBOT_TYPE`、`DEXINF_DM1_DEFAULT_OUTPUT` 和 `DEXINF_DM1_DEFAULT_STATE_SPACE`。显式请求字段优先。
+
+JSON 用数值数组传 `states`，用按相机顺序排列的 Base64 PNG 或 JPEG 字符串数组传 `images`。也可使用 OpenDM 的 `observation` 对象，传入 `prompt`、`state`、`robot_type`、`control_mode` 和 `images`，其中 `images` 为从 `"1"` 开始连续编号的对象。可选 `sampling.seed`，`sampling.num_steps` 固定为 10。DM1 不使用 `speed` 字段。
+
+**Multipart 请求字段**
+
+| 字段 | 类型 | 约束与用途 |
+| --- | --- | --- |
+| `text` | 字符串，必填 | 任务指令，去除首尾空白后长度 1–4096 字符。 |
+| `states` | JSON 数组文本，必填 | 与图像同步的实测状态，须提供对应维度的有限数值。使用 curl 时可通过 `-F 'states=<states.json'` 发送文件内容。 |
+| `image` | 文件，必填、可重复 | 按下方相机顺序为每个视角发送一张同步 RGB PNG 或 JPEG，单图最大 8 MiB。 |
+| `tcp_frame` | 字符串，可选 | 传入规范 TCP 反馈时，接受的坐标系名称为 `canonical_contact_in_each_arm_base`。 |
+| `image_keys` | JSON 字符串数组文本，可选 | 按 `image` 字段的上传顺序列出相机名称，如 `["head","left_wrist","right_wrist"]`。请使用下表中的顺序。对于 `nexarm`，显式提供相机名称后可使用其他上传顺序。 |
+| `joint_units`、`calibration`、`calibration_sha256` | 文本字段，条件必填 | 参见下方 SO101 与 SO101–NexArm 关节输入要求。 |
+| `include_joint_commands` | 布尔文本，默认 `false` | 在显式传入 `state_space=joint` 的 TCP 请求中设为 `true`，可同时运行 IK 并返回关节指令。 |
+| `session_id` | 字符串，可选 | 观测历史的会话 ID，去除首尾空白后最长为 256 个字符。同一回合内的请求应复用相同的会话 ID、推理模式和机型。 |
+| `current_action_step` | 非负整数文本 | `session_id` 非空时必填，按 30 Hz 计数。无会话时默认为 `0`。 |
+| `memory_enabled`、`reset_memory` | 布尔文本，默认分别为 `true` 和 `false` | `memory_enabled=false` 跳过历史观测。`reset_memory=true` 清空当前会话的历史记录。 |
+| `include_ik_diagnostics` | 布尔文本，默认 `false` | 返回 TCP 锚点、相对动作以及 IK 运行时的诊断信息。 |
+| `include_history_diagnostics` | 布尔文本，默认 `false` | 返回所选历史帧的帧龄与像素 SHA-256 哈希。 |
+
+布尔字段使用 `true` 或 `false`。两个短路径的请求体上限为 96 MiB。当前观测最多包含 32 个字段，每个文本字段最大 512 KiB。单图最多 3,686,400 像素，所有视角解码为 RGB 后总计不超过 32 MiB。运行时采用 10 步扩散与 `tcp_state_mode=no_state`，并利用实测状态将模型相对动作转换为绝对目标。
+
+**相机顺序与状态维度**
+
+| `robot_type` | 相机顺序 | `joint` 维度 | `tcp` / `eef` 维度 |
+| --- | --- | ---: | ---: |
+| `dosw1`、`aloha`、`yam`、`arx5`、`piperx` | `head`、`left_wrist`、`right_wrist` | 14 | 14 |
+| `so101_nexarm` | `head`、`left_wrist`、`right_wrist` | 12 | 14 |
+| `nexarm` | `left`、`right`、`top`、`wrist` | 6 | 7 |
+| `franka` | `camera1`、`camera2`、`wrist` | 8 | 7 |
+| `so101` | `top`、`wrist` | 6 | 7 |
+
+通过 `GET /{robot}/metadata` 可查询相机名称、输出形状、末端坐标系，以及各臂关节与夹爪的单位和限位。双臂状态先列左臂，再列右臂。PiperX 每臂的关节输入依次为 6 个关节角（弧度）和夹爪开度（米）。
+
+输入 `tcp` 或 `eef` 状态时，每臂按 `[x, y, z, rx, ry, rz, gripper]` 传入数据。位姿以该臂的基座坐标系表示，位置单位为米，姿态用旋转向量表示，单位为弧度。每臂的 `tcp_gripper_unit` 和 `tcp_gripper_max` 分别指定夹爪开度的单位和上限。ARX5 在 `state_space=eef` 时使用各臂的 `eef_link`。
+
+- 对于 `so101`，`joint_units` 支持 `lerobot_degrees`（默认）、`urdf_radians` 或 `lerobot_normalized`。使用 `lerobot_normalized` 时，需传入以 `shoulder_pan`、`shoulder_lift`、`elbow_flex`、`wrist_flex`、`wrist_roll` 和 `gripper` 为键的 `calibration` JSON 对象。每项包含整数 `range_min`、`range_max` 和 `drive_mode`，其中 `0 <= range_min < range_max <= 4095`，`drive_mode` 取 `0` 或 `1`。
+- 对于 `so101_nexarm`，需传入 `joint_units={"left":"lerobot_degrees","right":"urdf_radians"}`，并将 `GET /so101_nexarm/metadata` 返回的 `calibration_sha256` JSON 对象填入同名表单字段。
+
+如需使用观测历史，请在回合开始时调用 `start_episode`，通过 `push_history_frame` 上传观测，并在最后一次推理后调用 `end_episode`。同一回合内保持模式、机型和 `session_id` 一致。例如，用 `/no_cot/piperx/tcp/start_episode` 开始回合，然后在 `/v1/infer` 请求体中传入对应字段。上传历史帧时使用 `logical_action_step`，推理时使用 `current_action_step`，两者均按 30 Hz 计数。运行时从已上传的帧中选取最多 16 个历史时刻的观测，相邻时刻间隔 1 秒。
+
+**两个短路径的 HTTP 200 JSON 响应字段**
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `mode`、`robot`、`output`、`enable_cot` | 字符串、布尔值 | 推理模式、机型配置、输出空间及是否启用 Thinking。 |
+| `metadata.latency_ms` | 数值 | 推理请求耗时（毫秒），包含排队时间。 |
+| `input_tokens`、`output_tokens` | 整数 | 输入和输出的 token 数。 |
+| `actions`、`response` | 数值二维数组 | 以 30 Hz 输出 50 步动作。`joint` 每行包含与关节反馈排列方式和单位一致的关节指令。`tcp` 每行包含各臂的绝对目标 `[x, y, z, rx, ry, rz, gripper]`，位姿单位同上。双臂数据先列左臂，再列右臂。 |
+| `tcp_frame` | 字符串 | `canonical_contact_in_each_arm_base`，标识 `actions` / `response` 或 `tcp_targets` 中 TCP 行的坐标系。 |
+| `state_space` | 字符串 | 输入状态空间（TCP 输出与 SO101 返回）。 |
+| `thinking`、`answer` | 字符串 | `cot` 请求返回的思考文本与行动计划（同时提供 `thinking` 的别名 `cot`/`cot_text`，以及成功时为 `false` 的 `thinking_truncated`/`answer_truncated`）。 |
+| `tcp_targets` | 数值二维数组 | `joint` 路由中对应关节指令的 50 步绝对 TCP 目标。 |
+| `joint_commands` | 数值二维数组 | `tcp` 请求开启 `include_joint_commands=true` 时附加返回的关节轨迹。 |
+| `ik_hold_steps`、`policy_steps` | 整数、数值 | 生成关节指令时返回。前者为轨迹末尾的保持步数，后者为 IK 规划器推进的策略步数，可含小数。保持期间重复最后一条可用的关节指令。如果 IK 规划器未能推进，则保持初始关节姿态。 |
+| `tcp_anchor`、`tcp_delta`、`ik` | 数组、二维数组、对象 | `include_ik_diagnostics=true` 时返回由实测状态确定的 TCP 锚点和策略输出的相对动作。运行 IK 时，`ik` 还包含规划进度和验证误差。 |
+| `step`、`history_steps`、`history_frames_per_view` | 整数、整数数组、对象 | 当前动作步、选中的历史步以及各相机选中的历史帧数。 |
+| `history_ages_s`、`history_pixel_sha256`、`current_pixel_sha256` | 数值数组、对象、对象 | `include_history_diagnostics=true` 时返回所选历史帧的帧龄（秒）和各相机的 RGB 像素哈希数组。对于 `nexarm`，还会返回各相机当前帧的 RGB 像素哈希。 |
+| `checkpoint_step`、`worker`、`cot_generated_tokens` | 整数 | 加载的权重步数、服务 worker 编号与生成的 Thinking token 数。 |
+| `timings` | 对象 | 包含模型推理耗时（`total_ms`）、工作进程耗时（`worker_ms`）、服务端耗时（`server_ms`）和 token 计数。运行 IK 时还包含 `ik_ms`。所有耗时均以毫秒为单位。 |
+
+TCP 响应中的 `eef_rotation_format` 和 `eef_action_rotation_format` 均为 `rotation_vector`，表示姿态采用旋转向量。输入位姿时还会返回 `eef_state_rotation_format`。使用 ARX5 原生 EEF 反馈的 TCP 请求会返回 `eef_state_frame`。SO101 的响应包含 `image_keys` 和 `tcp_gripper_unit`，使用关节反馈时还包含 `joint_units` 和 `calibration_sha256`。
+
+以下 PiperX 响应示例仅展示第一步动作，数值保留 6 位小数。完整的 `actions` 包含 50 行，每行 14 个数值。
+
+```json
+{
+  "mode": "no_cot",
+  "robot": "piperx",
+  "output": "tcp",
+  "enable_cot": false,
+  "state_space": "joint",
+  "tcp_frame": "canonical_contact_in_each_arm_base",
+  "actions": [[0.293911, -0.053864, 0.593578, -0.087076, -0.317631, -0.324660, 0.022809,
+                0.329780, -0.007487, 0.593092, -0.044924, -0.317091, -0.144394, 0.036943]]
+}
+```
+
+错误响应以 JSON 格式返回，例如 `{"error":"expected 14 finite state values"}`。
+
+| HTTP 状态码 | 原因 |
+| --- | --- |
+| `400 Bad Request` | JSON、Multipart 格式、路由字段、图像输入或实测状态无效。 |
+| `404 Not Found` | 路径中的推理模式、机型配置或输出空间未知。 |
+| `408 Request Timeout` | 请求体上传超时。 |
+| `413 Content Too Large` | 请求体或 part 数量超限。 |
+| `429 Too Many Requests` | 并发请求数达到上限。 |
+| `500 Internal Server Error` | 运行时内部推理失败（含 Thinking 输出不完整）。 |
+| `503 Service Unavailable` | 运行时繁忙/不可用，或加载策略不支持请求的模式或机型。 |
+
+</details>
+
+使用完成后停止服务：
 
 ```bash
-script/dm05_launcher.sh \
-  --exp opendm/exp/dm05_exp.py \
-  --task inference \
-  --model-config.model-name-or-path ./checkpoints/DM05 \
-  --model-config.chunk-size 50 \
-  --inference-config.output-action-dim 14 \
-  --inference-config.image-prompts "Head" "Left wrist" "Right wrist" \
-  --inference-config.port 7891
+docker stop --time 180 dexinf-dm1
 ```
-
-该示例使用三路图像输入和 14 维 state/action。不同机器人 profile、HTTP 请求字段、
-微调模型启动命令、fast backend 配置、运行约束和问题排查参考
-[DM05 推理指南](docs/zh/dm05_inference.md)。
-新的接入方优先使用 `/v1/infer`。旧的 `/process_frame` multipart 接口仍作为 legacy 兼容路径保留，但会逐步被替换。
-通用 VLM benchmark 可以使用兼容 OpenAI 的 [`/v1/chat/completions` 多模态对话接口](docs/zh/dm05_inference.md#vlm-chat-completions-接口)。
-
-### 一键准备 Fast 产物：Prefix MLP 使用 FP8
-
-安装 fast 依赖后，可用下面的离线命令同时准备 **vision FP16 engine 和 prefix MLP
-FP8 engines**。以 LIBERO 为例：
-
-```bash
-python -m opendm.infer.prepare_fast \
-  --checkpoint ./checkpoints/DM05-libero \
-  --playground libero \
-  --prefix-mlp-precision fp8 \
-  --requests-jsonl ./calibration_requests.jsonl \
-  --samples 128
-```
-
-精度参数只作用于 prefix MLP，vision 仍使用 FP16。命令会先构建 vision engine，再用它
-和真实部署输入校准 MLP，最后构建 MLP FP8 engines；这一步不会启动推理服务。
-产物默认写入 `<checkpoint>/.opendm/fast_fp8`。随后启动服务：
-
-```bash
-python playground/dm05_libero.py --task inference \
-  --model-config.model-name-or-path ./checkpoints/DM05-libero \
-  --inference-config.backend fast
-```
-
-Fast 会自动复用兼容的 prepared 产物。准备工具当前必须显式传入
-`--prefix-mlp-precision fp8`，尚不提供仅 BF16 的准备模式；普通 BF16 fast 推理无需执行
-这项校准。旧命令 `prepare_fast_fp8` 保留为默认选择 FP8 的兼容入口。
-校准数据格式、直接使用数据集、RoboTwin2 和当前 1024 token 限制，见
-[一键准备与校准指南](docs/zh/dm05_prefix_mlp_fp8.md#一键准备)。
 
 ## 训练
 
-### 数据准备
-
-按照 OpenDM [数据使用指南](docs/zh/data.md)准备数据文件并注册数据集，并确保训练命令中的 `--data-config.dataset-name` 与实际注册的数据集名称一致。
-
-训练脚本通过 `--data-config.dataset-name` 指定数据集名称。启动训练前，需要先在项目数据注册表中注册对应数据集。建议参考已有的 `opendm/dataset/demo.py`，复制一份新的数据集配置文件，例如 `opendm/dataset/my_robot.py`，然后修改数据集名称、数据路径、图像字段和状态描述。
-
-```python
-# opendm/dataset/my_robot.py
-
-from opendm.constants.robot import RobotStateDesc, RobotType
-from opendm.dataset.register import register_dataset
-
-MY_ROBOT_STATE_DESC = (
-    [RobotStateDesc.JOINT] * 6
-    + [RobotStateDesc.GRIPPER]
-    + [RobotStateDesc.JOINT] * 6
-    + [RobotStateDesc.GRIPPER]
-)
-
-register_dataset(
-    {
-        "my_robot": {
-            "jsonl_dir": "./assets/my_robot/",
-            "image_dir": "./assets/my_robot/",
-            "image_keys": ["images_1", "images_2", "images_3"],
-            "image_prompts": ["Head", "Left wrist", "Right wrist"],
-            "robot_type": RobotType.ALOHA,
-            "state_desc": MY_ROBOT_STATE_DESC,
-        },
-    }
-)
-```
-
-字段说明：
-
-- `my_robot`：注册到数据集表中的数据集名称，训练时通过 `--data-config.dataset-name my_robot` 使用。
-- `jsonl_dir`：训练数据的 `jsonl` 文件目录。
-- `image_dir`：图像文件目录。
-- `image_keys`：数据中需要读取的图像字段名。
-- `image_prompts`：与加载图像顺序对应的 prompt 标签（如 Head / Left wrist）。
-- `robot_type`：数据对应的机型，用于选择 state 描述和该机型的归一化统计。
-- `state_desc`：状态 / 动作各维度对应的机器人关节、夹爪等含义。
-
-训练启动时，如果对应的归一化参数文件不存在，脚本会根据当前实验数据、action mode 和 chunk size 自动计算，并保存到 `./norm_stats/`。同一实验中相同机型的数据共享一组统计值，不同机型分别写入同一文件。
-
-### 启动训练
-
-完成环境安装、源码初始化和数据准备后，可以启动模型训练。训练脚本会读取指定数据集配置，加载基础模型 checkpoint，并按照配置启动训练。
-
-```bash
-script/dm05_launcher.sh \
-  --exp playground/dm05_sft_demo.py \
-  --task train \
-  --nproc_per_node 8 \
-  --data-config.dataset-name my_robot \
-  --model-config.model-name-or-path ./checkpoints/DM05 \
-  --model-config.chunk-size 50 \
-  --trainer-config.num-train-steps 50000
-```
-
-参数说明：
-
-- `--exp playground/dm05_sft_demo.py`：本示例使用 DM05 SFT demo 配置作为训练入口；如果自定义数据需要不同配置，可以复制并调整该入口。
-- `--task train`：指定当前任务为训练模式。
-- `--nproc_per_node 8`：单机启动的训练进程数，通常对应使用的 GPU 数量。
-- `--data-config.dataset-name my_robot`：指定训练数据集名称，需要与项目中的数据配置保持一致。
-- `--model-config.model-name-or-path ./checkpoints/DM05`：指定初始模型 checkpoint 路径。
-- `--model-config.chunk-size 50`：指定模型一次预测的动作块（action chunk）长度。
-- `--trainer-config.num-train-steps 50000`：总训练步数。
-
-#### Multiflow
-
-对于使用 `DM05ModelConfig` 的 DM05 和 DM05-MEM 训练入口，在训练命令中追加 `--model-config.num-flow-samples 4` 即可启用 K=4 multiflow。默认值为 K=1，参数必须为正整数。
-
-每个观测的前缀只编码一次，复用于 K 组独立的噪声和时间采样，再对 flow matching loss 取平均。该参数只影响训练，推理设置保持不变。
-
-#### 启用 Weights & Biases 训练记录
-
-W&B 是可选功能，只有传入项目名称时才会启用。OpenDM 已包含 `wandb` 依赖。
-
-1. 在训练机器上完成认证：
-
-   ```bash
-   wandb login
-   ```
-
-   对于非交互式任务，可以改为设置 `WANDB_API_KEY`。不要将 API key 提交到代码仓库。
-
-2. 在现有训练命令中增加以下参数：
-
-   ```text
-   --trainer-config.wandb-project <project-name>
-   ```
-
-   将 `<project-name>` 替换为要使用的 W&B 项目名称，例如 `dm05-sft`。删除该参数即可关闭 W&B。
-
-训练开始后，日志会输出数据加载、模型初始化、loss、checkpoint 保存等信息。实际训练前请确认数据路径、模型权重路径和 GPU 数量均已正确配置。
-
-## DM05 SFT 与自定义数据微调
-
-建议先使用内置 demo 数据和 `playground/dm05_sft_demo.py` 跑通一次完整的 DM05 SFT 流程，熟悉数据格式、归一化统计、训练、推理和服务验证后，再替换为自己的机器人数据进行 SFT。参考 [DM05 SFT 与验证指南](docs/zh/dm05_finetuning.md)。DM05-MEM 的 demo SFT 入口为 `playground/dm05_mem_sft_demo.py`，参考 [DM05-MEM SFT 与验证指南](docs/zh/dm05_mem_sft.md)。
-
-## Benchmark 微调参考流程
-
-如需端到端微调 DM05，可以参考 benchmark 微调指南，其中包含数据准备、SFT 训练和 benchmark 评测。推理服务统一参考 [DM05 推理指南](docs/zh/dm05_inference.md)。
-
-- LIBERO：[DM05 LIBERO 训练与评测指南](docs/zh/dm05_libero.md)
-- RoboTwin2.0：[DM05 RoboTwin2.0 训练与评测指南](docs/zh/dm05_robotwin2.md)
-- VLA-Arena：[DM05 VLA-Arena 训练与评测指南](docs/zh/dm05_vla_arena.md)
-- RoboDojo-Sim：[DM05 RoboDojo-Sim 训练与评测指南](docs/zh/dm05_robodojo.md)
-- SO101：[DM05 SO101 LoRA 训练指南](docs/zh/dm05_so101_lora_training.md)
-- RoboChallenge Table 30 v2：[DM05 RoboChallenge Table 30 v2 推理指南](docs/zh/dm05_robochallenge.md)
-
-## 使用指南
-
-- 下载模型：参考[模型](#模型)或访问 [Dexmal Hugging Face](https://huggingface.co/Dexmal)
-- 查看真机配置改动：参考 [AgileX COBOT Magic 与 DOS-W1 机型改动说明](docs/zh/robot_platforms.md)
-- 准备数据：参考 [OpenDM 数据使用指南](docs/zh/data.md)
-- 启动推理服务：参考 [DM05 推理指南](docs/zh/dm05_inference.md)
-- 使用 demo 或自有数据进行 DM05 SFT：参考[DM05 SFT 与验证指南](docs/zh/dm05_finetuning.md)
-- 使用 demo 数据进行 DM05-MEM SFT：参考[DM05-MEM SFT 与验证指南](docs/zh/dm05_mem_sft.md)
-- Benchmark 训练和评测：参考[DM05 LIBERO 训练与评测指南](docs/zh/dm05_libero.md)、[DM05 RoboTwin2.0 训练与评测指南](docs/zh/dm05_robotwin2.md)、[DM05 RoboDojo-Sim 训练与评测指南](docs/zh/dm05_robodojo.md)和[DM05 RoboChallenge Table 30 v2 推理指南](docs/zh/dm05_robochallenge.md)；LoRA SFT 参考[DM05 LIBERO LoRA 训练](docs/zh/dm05_libero_lora_training.md)和[DM05 SO101 LoRA 训练指南](docs/zh/dm05_so101_lora_training.md)
+DM1-Flash 的监督微调（SFT）代码与微调教程将在后续更新中发布。
 
 ## 社区与支持
 
