@@ -24,6 +24,7 @@
 
 ## 🔥 News
 
+- [2026-12-28] **Dexmal × vLLM** — **Native DM1-Flash support** is now available in vLLM-Omni, with both Thinking and Non-Thinking modes on a single GPU. See the [vLLM-Omni deployment guide](https://huggingface.co/Dexmal/DM1-Flash#deploy-with-vllm-omni).
 - [2026-12-28] 🚀 **DM1-Flash is officially released!** A 5B robot foundation model unifying Thinking and dexterous manipulation across robot embodiments. Read [DM1-Flash: Towards Dexterous Intelligence](https://dexmal.github.io/opendm/paper/DM1-Flash-Towards-Dexterous-Intelligence.pdf), or explore the [tech blog](https://www.dexmal.com/blog/dm1-flash), [Benchmark Results](#benchmark-results), and [Quick Start](#quick-start).
 - [2026-10-12] Updated the [RoboTwin2.0 SFT recipe](playground/dm05_robotwin2.py) with weighted multi-task sampling, native 14D state/action normalization followed by padding, task/subtask prompt handling.
 - [2026-10-06] 🤗 **DM0.5 is now officially supported in Hugging Face LeRobot!** This integration brings DM0.5 to the LeRobot ecosystem, making it more accessible to the robotics community. Get started with the [LeRobot guide](https://huggingface.co/docs/lerobot/main/en/dm05).
@@ -179,7 +180,7 @@ NVIDIA GeForce RTX 4090, RTX PRO 6000 Blackwell, or H100 80GB HBM3
 Download the complete model directory, including the weights, configs, tokenizer, chat template, and normalization statistics. [Install the Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/guides/cli)
 
 ```bash
-DEXINF_RUNTIME_IMAGE=dexmal/dexinf:runtime-0.1.0
+DEXINF_RUNTIME_IMAGE=dexmal/dexinf:runtime-0.1.1
 docker pull "$DEXINF_RUNTIME_IMAGE"
 hf download Dexmal/DM1-Flash --local-dir ./dm1-flash
 DM1_FLASH_DIR="$(realpath ./dm1-flash)"

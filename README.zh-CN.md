@@ -24,6 +24,7 @@
 
 ## 🔥 最新动态
 
+- [2026-12-28] **Dexmal × vLLM** — vLLM-Omni 现已**原生支持 DM1-Flash**，单卡即可运行 Thinking 和 Non-Thinking 两种模式。查看 [vLLM-Omni 部署指南](https://huggingface.co/Dexmal/DM1-Flash#deploy-with-vllm-omni)。
 - [2026-12-28] 🚀 **DM1-Flash 正式发布！** 50 亿参数轻量化机器人基础模型，在单一策略中统一推理思考（Thinking）与跨机型灵巧操作。欢迎阅读 [DM1-Flash: Towards Dexterous Intelligence](https://dexmal.github.io/opendm/paper/DM1-Flash-Towards-Dexterous-Intelligence.pdf)，或查看[技术博客](https://www.dexmal.com/blog/dm1-flash)、[评测结果](#评测结果)与[快速开始](#快速开始)。
 - [2026-10-12] 更新 [RoboTwin2.0 SFT 配置](playground/dm05_robotwin2.py)，新增多任务加权采样、原生 14 维 state/action 归一化补齐、task/subtask prompt 处理。
 - [2026-10-06] 🤗 **DM0.5 已成为 Hugging Face LeRobot 官方支持的模型之一！** 此次集成将 DM0.5 带入 LeRobot 生态，方便更多机器人研究者和开发者使用。欢迎参考 [LeRobot 使用指南](https://huggingface.co/docs/lerobot/main/en/dm05) 开始体验。
@@ -179,7 +180,7 @@ NVIDIA GeForce RTX 4090、RTX PRO 6000 Blackwell 或 H100 80GB HBM3
 拉取 Dexinf 运行时镜像，并下载完整模型目录（包含权重、配置文件、tokenizer、chat template 与归一化统计文件）。[安装 Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/guides/cli)
 
 ```bash
-DEXINF_RUNTIME_IMAGE=dexmal/dexinf:runtime-0.1.0
+DEXINF_RUNTIME_IMAGE=dexmal/dexinf:runtime-0.1.1
 docker pull "$DEXINF_RUNTIME_IMAGE"
 hf download Dexmal/DM1-Flash --local-dir ./dm1-flash
 DM1_FLASH_DIR="$(realpath ./dm1-flash)"
