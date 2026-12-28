@@ -3,10 +3,10 @@
 ![DM1-Flash：迈向灵巧智能](docs/image/dm1-flash-header-zh.jpg)
 
 <p align="center">
-  <a href="https://dexmal.github.io/opendm/paper/DM1-Flash-Towards-Dexterous-Intelligence.pdf"><img src="https://img.shields.io/badge/%F0%9F%93%84-Paper-b31b1b" alt="Paper"></a>
+  <a href="https://dexmal.github.io/opendm/paper/DM1-Flash-Towards-Dexterous-Intelligence.pdf"><img src="https://img.shields.io/badge/%F0%9F%93%84-Tech_Report-b31b1b" alt="Tech Report"></a>
   <a href="https://www.dexmal.com/blog/dm1-flash"><img src="https://img.shields.io/badge/📖-Tech_Blog-blue" alt="Tech Blog"></a>
   <a href="https://huggingface.co/Dexmal/DM1-Flash"><img src="https://img.shields.io/badge/%F0%9F%A4%97-Hugging%20Face-yellow" alt="Hugging Face"></a>
-  <a href="https://www.modelscope.cn/models/Dexmal/Dexmal-DM1-Flash"><img src="https://img.shields.io/badge/%F0%9F%A4%96-ModelScope-624AFF" alt="ModelScope"></a>
+  <a href="https://www.modelscope.cn/models/Dexmal/DM1-Flash"><img src="https://img.shields.io/badge/%F0%9F%A4%96-ModelScope-624AFF" alt="ModelScope"></a>
   <a href="https://maas.dexmal.com/"><img src="https://img.shields.io/badge/MaaS-Online-brightgreen.svg" alt="MaaS"></a>
   <a href="#许可"><img src="https://img.shields.io/badge/License-Apache--2.0-blue.svg" alt="License"></a>
 </p>
@@ -149,7 +149,7 @@
 
 | 模型 | 描述 | 权重地址 |
 | --- | --- | --- |
-| DM1-Flash | 50 亿参数的轻量级机器人基础模型，在单一策略中统一推理与跨机型灵巧操作 | [🤗 Hugging Face](https://huggingface.co/Dexmal/DM1-Flash) / [🤖 ModelScope](https://www.modelscope.cn/models/Dexmal/Dexmal-DM1-Flash) |
+| DM1-Flash | 50 亿参数的轻量级机器人基础模型，在单一策略中统一推理与跨机型灵巧操作 | [🤗 Hugging Face](https://huggingface.co/Dexmal/DM1-Flash) / [🤖 ModelScope](https://www.modelscope.cn/models/Dexmal/DM1-Flash) |
 | DM1-Flash-LocoManiLab | 在 LocoManiLab 上经监督微调（SFT）的 DM1-Flash，用于 Unitree G1 人形机器人的移动操作 | [🤗 Hugging Face](https://huggingface.co/Dexmal/DM1-Flash-LocoManiLab) / [🤖 ModelScope](https://www.modelscope.cn/models/Dexmal/DM1-Flash-LocoManiLab) |
 | DM0.5 | 通用 VLA 基础模型（更多微调权重见 [DM0.5 使用文档](docs/zh/README.dm05.zh-CN.md)） | [🤗 Hugging Face](https://huggingface.co/collections/Dexmal/dm05) / [🤖 ModelScope](https://www.modelscope.cn/collections/Dexmal/DM05) |
 

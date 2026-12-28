@@ -3,10 +3,10 @@
 ![DM1-Flash: Towards Dexterous Intelligence](docs/image/dm1-flash-header.jpg)
 
 <p align="center">
-  <a href="https://dexmal.github.io/opendm/paper/DM1-Flash-Towards-Dexterous-Intelligence.pdf"><img src="https://img.shields.io/badge/%F0%9F%93%84-Paper-b31b1b" alt="Paper"></a>
+  <a href="https://dexmal.github.io/opendm/paper/DM1-Flash-Towards-Dexterous-Intelligence.pdf"><img src="https://img.shields.io/badge/%F0%9F%93%84-Tech_Report-b31b1b" alt="Tech Report"></a>
   <a href="https://www.dexmal.com/blog/dm1-flash"><img src="https://img.shields.io/badge/📖-Tech_Blog-blue" alt="Tech Blog"></a>
   <a href="https://huggingface.co/Dexmal/DM1-Flash"><img src="https://img.shields.io/badge/%F0%9F%A4%97-Hugging%20Face-yellow" alt="Hugging Face"></a>
-  <a href="https://www.modelscope.cn/models/Dexmal/Dexmal-DM1-Flash"><img src="https://img.shields.io/badge/%F0%9F%A4%96-ModelScope-624AFF" alt="ModelScope"></a>
+  <a href="https://www.modelscope.cn/models/Dexmal/DM1-Flash"><img src="https://img.shields.io/badge/%F0%9F%A4%96-ModelScope-624AFF" alt="ModelScope"></a>
   <a href="https://maas.dexmal.com/"><img src="https://img.shields.io/badge/MaaS-Online-brightgreen.svg" alt="MaaS"></a>
   <a href="#license"><img src="https://img.shields.io/badge/License-Apache--2.0-blue.svg" alt="License"></a>
 </p>
@@ -149,7 +149,7 @@ Zero-shot scores (0&ndash;100, higher is better) across 13 public vision-languag
 
 | Model | Description | Checkpoint |
 | --- | --- | --- |
-| DM1-Flash | 5B lightweight robot foundation model unifying reasoning and cross-embodiment dexterous manipulation | [🤗 Hugging Face](https://huggingface.co/Dexmal/DM1-Flash) / [🤖 ModelScope](https://www.modelscope.cn/models/Dexmal/Dexmal-DM1-Flash) |
+| DM1-Flash | 5B lightweight robot foundation model unifying reasoning and cross-embodiment dexterous manipulation | [🤗 Hugging Face](https://huggingface.co/Dexmal/DM1-Flash) / [🤖 ModelScope](https://www.modelscope.cn/models/Dexmal/DM1-Flash) |
 | DM1-Flash-LocoManiLab | LocoManiLab fine-tuned (SFT) DM1-Flash model for Unitree G1 humanoid mobile manipulation | [🤗 Hugging Face](https://huggingface.co/Dexmal/DM1-Flash-LocoManiLab) / [🤖 ModelScope](https://www.modelscope.cn/models/Dexmal/DM1-Flash-LocoManiLab) |
 | DM0.5 | Generalist VLA model (see [DM0.5 documentation](docs/en/README.dm05.md) for fine-tuned checkpoints) | [🤗 Hugging Face](https://huggingface.co/collections/Dexmal/dm05) / [🤖 ModelScope](https://www.modelscope.cn/collections/Dexmal/DM05) |
 
