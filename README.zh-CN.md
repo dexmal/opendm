@@ -173,7 +173,7 @@ NVIDIA Container Toolkit
 NVIDIA GeForce RTX 4090、RTX PRO 6000 Blackwell 或 H100 80GB HBM3
 ```
 
-`serve-checkpoint` 会自动识别可见 GPU。以下示例已在 RTX 4090 上验证（本版在 H100 上仅验证了 GPU 自动识别）。
+`serve-checkpoint` 会自动识别可见 GPU。以下示例已在 RTX 4090 上验证。
 
 ### 1. 拉取运行时并下载模型权重
 
@@ -201,6 +201,8 @@ docker run --pull=never --rm -d --name dexinf-dm1 --gpus 'device=0' \
 curl -fsS --retry 60 --retry-all-errors --retry-delay 3 --retry-max-time 180 \
   http://127.0.0.1:8000/ready
 ```
+
+上例使用第 `0` 张 GPU，将模型目录以只读方式挂载到容器中，并在本机 `http://127.0.0.1:8000` 提供服务。如需多卡张量并行以进一步降低推理延迟（`--dm1-tp` 支持 `1`、`2`、`4`、`8` 张同型号 GPU），以双卡为例，将 `--gpus 'device=0'` 改为 `--gpus '"device=0,1"'`，并将 `--candidate` 改为 `--candidate --dm1-tp 2` 即可。
 
 ### 3. 发送推理请求
 
@@ -251,7 +253,7 @@ PY
 
 读取 JSON 响应中的 `actions` 获取 50 步动作。PiperX 的 TCP 输出每步 14 个数值，左右臂的绝对目标分别以各自的基座坐标系表示。将 `mode` 改为 `cot` 可同时返回 `thinking` 和 `answer`。
 
-新接入建议使用 `POST /v1/infer`。保留 `/process_frame` 及原有机型专属接口，兼容已有客户端。
+在 `POST /v1/infer` 中修改 `robot_type` 即可在内置的 9 种机型（`piperx`、`franka`、`so101`、`aloha`、`arx5`、`yam`、`dosw1`、`nexarm`、`so101_nexarm`）间直接切换。各机型的相机顺序、单位及标定要求见下方完整说明或查询 `GET /{robot}/metadata`（同时兼容原有 `/process_frame` 接口）。
 
 <details>
 <summary>查看完整 HTTP 请求、机型配置与响应参数说明</summary>

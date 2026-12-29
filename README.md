@@ -173,7 +173,7 @@ Supported GPUs:
 NVIDIA GeForce RTX 4090, RTX PRO 6000 Blackwell, or H100 80GB HBM3
 ```
 
-`serve-checkpoint` automatically detects the visible GPU. The example below was tested on an RTX 4090 (on H100, only GPU detection was verified for this release).
+`serve-checkpoint` automatically detects the visible GPU. The example below was tested on an RTX 4090.
 
 ### 1. Pull the runtime and download the model
 
@@ -201,6 +201,8 @@ docker run --pull=never --rm -d --name dexinf-dm1 --gpus 'device=0' \
 curl -fsS --retry 60 --retry-all-errors --retry-delay 3 --retry-max-time 180 \
   http://127.0.0.1:8000/ready
 ```
+
+The example above uses GPU `0`, mounts the model directory read-only into the container, and serves on `http://127.0.0.1:8000`. For lower-latency multi-GPU tensor parallelism (`--dm1-tp` supports `1`, `2`, `4`, `8` identical GPUs), e.g., on two GPUs, replace `--gpus 'device=0'` with `--gpus '"device=0,1"'` and `--candidate` with `--candidate --dm1-tp 2`.
 
 ### 3. Send an inference request
 
@@ -251,7 +253,7 @@ PY
 
 Read `actions` in the JSON response for 50 action steps. PiperX TCP output has 14 values per step, with absolute targets in each arm’s base frame. Set `mode` to `cot` to also receive `thinking` and `answer`.
 
-Use `POST /v1/infer` for new integrations. The legacy `/process_frame` and robot-specific endpoints remain available for backward compatibility.
+Change `robot_type` on `POST /v1/infer` to switch among all 9 built-in robot profiles (`piperx`, `franka`, `so101`, `aloha`, `arx5`, `yam`, `dosw1`, `nexarm`, `so101_nexarm`). Expand the reference below or query `GET /{robot}/metadata` for camera order, units, and calibration requirements (legacy `/process_frame` routes remain supported).
 
 <details>
 <summary>Full HTTP request, camera/state profiles, and response schema</summary>
