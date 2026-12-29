@@ -862,6 +862,7 @@ class ChatTokenization:
                 inputs = self.processor.apply_chat_template(
                     messages,
                     tokenize=True,
+                    add_generation_prompt=True,
                     return_dict=True,
                     return_tensors="pt",
                 )
