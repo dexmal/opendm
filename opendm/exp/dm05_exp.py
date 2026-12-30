@@ -278,7 +278,7 @@ class DM05OptimizerConfig(Config):
 
             mark_muon_parameters(model, predicate=self.should_use_muon)
 
-    def build_muon_adamw(self, model: torch.nn.Module) -> "MuonAdamW":
+    def build_muon_adamw(self, model: torch.nn.Module) -> torch.optim.Optimizer:
         from opendm.optimizer import MuonAdamW
 
         return MuonAdamW(
