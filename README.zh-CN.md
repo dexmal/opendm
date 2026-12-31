@@ -3,7 +3,7 @@
 ![DM1-Flash：迈向灵巧智能](docs/image/dm1-flash-header-zh.jpg)
 
 <p align="center">
-  <a href="https://dexmal.github.io/opendm/paper/DM1-Flash-Towards-Dexterous-Intelligence.pdf"><img src="https://img.shields.io/badge/%F0%9F%93%84-Tech_Report-b31b1b" alt="Tech Report"></a>
+  <a href="https://arxiv.org/abs/2612.44337"><img src="https://img.shields.io/badge/Report-arXiv-b31b1b.svg?logo=arxiv&logoColor=white" alt="Tech Report (arXiv)"></a>
   <a href="https://www.dexmal.com/blog/dm1-flash"><img src="https://img.shields.io/badge/📖-Tech_Blog-blue" alt="Tech Blog"></a>
   <a href="https://huggingface.co/Dexmal/DM1-Flash"><img src="https://img.shields.io/badge/%F0%9F%A4%97-Hugging%20Face-yellow" alt="Hugging Face"></a>
   <a href="https://www.modelscope.cn/models/Dexmal/DM1-Flash"><img src="https://img.shields.io/badge/%F0%9F%A4%96-ModelScope-624AFF" alt="ModelScope"></a>
@@ -25,7 +25,7 @@
 ## 🔥 最新动态
 
 - [2026-12-28] **Dexmal × vLLM** — vLLM-Omni 现已**原生支持 DM1-Flash**，单卡即可运行 Thinking 和 Non-Thinking 两种模式。查看 [vLLM-Omni 部署指南](https://huggingface.co/Dexmal/DM1-Flash#deploy-with-vllm-omni)。
-- [2026-12-28] 🚀 **DM1-Flash 正式发布！** 50 亿参数轻量化机器人基础模型，在单一策略中统一推理思考（Thinking）与跨机型灵巧操作。欢迎阅读 [DM1-Flash: Towards Dexterous Intelligence](https://dexmal.github.io/opendm/paper/DM1-Flash-Towards-Dexterous-Intelligence.pdf)，或查看[技术博客](https://www.dexmal.com/blog/dm1-flash)、[评测结果](#评测结果)与[快速开始](#快速开始)。
+- [2026-12-28] 🚀 **DM1-Flash 正式发布！** 50 亿参数轻量化机器人基础模型，在单一策略中统一推理思考（Thinking）与跨机型灵巧操作。欢迎阅读 [DM1-Flash: Towards Dexterous Intelligence](https://arxiv.org/abs/2612.44337)，或查看[技术博客](https://www.dexmal.com/blog/dm1-flash)、[评测结果](#评测结果)与[快速开始](#快速开始)。
 - [2026-10-12] 更新 [RoboTwin2.0 SFT 配置](playground/dm05_robotwin2.py)，新增多任务加权采样、原生 14 维 state/action 归一化补齐、task/subtask prompt 处理。
 - [2026-10-06] 🤗 **DM0.5 已成为 Hugging Face LeRobot 官方支持的模型之一！** 此次集成将 DM0.5 带入 LeRobot 生态，方便更多机器人研究者和开发者使用。欢迎参考 [LeRobot 使用指南](https://huggingface.co/docs/lerobot/main/en/dm05) 开始体验。
 - [2026-09-23] 已在 XPolicyLab 开源 [OpenDM policy](https://github.com/XPolicyLab/XPolicyLab/tree/main/policy/OpenDM)，提供 RoboDojo 数据转换、基于 DM05-MEM 的 memory SFT，以及已发布 DM05-MEM-Robodojo-Sim 模型的仿真评测流程。
@@ -136,7 +136,7 @@
 
 ### 视觉语言理解与空间推理
 
-13 项公开视觉语言基准的零样本评测得分（0&ndash;100 分，越高越好）。计算总平均分时各项基准等权；13 项基准明细见[技术报告](https://www.dexmal.com/blog/dm1-flash)。
+13 项公开视觉语言基准的零样本评测得分（0&ndash;100 分，越高越好）。计算总平均分时各项基准等权；13 项基准明细见[技术报告](https://arxiv.org/abs/2612.44337)。
 
 | 能力维度 | DM1-Flash<br>(5B) | PhysBrain 1.5<br>(8B) | Hy-E-VLM-1.0<br>(30B-A3B) | Claude Fable 5.2<br>(High) | GPT-6.3 Astra<br>(High) | Gemini 4 Neon<br>(High) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -253,7 +253,7 @@ PY
 
 读取 JSON 响应中的 `actions` 获取 50 步动作。PiperX 的 TCP 输出每步 14 个数值，左右臂的绝对目标分别以各自的基座坐标系表示。将 `mode` 改为 `cot` 可同时返回 `thinking` 和 `answer`。
 
-在 `POST /v1/infer` 中修改 `robot_type` 即可在内置的 9 种机型（`piperx`、`franka`、`so101`、`aloha`、`arx5`、`yam`、`dosw1`、`nexarm`、`so101_nexarm`）间直接切换。各机型的相机顺序、单位及标定要求见下方完整说明或查询 `GET /{robot}/metadata`（同时兼容原有 `/process_frame` 接口）。
+在 `POST /v1/infer` 中修改 `robot_type` 即可在内置的 9 种机型（`dosw1`、`aloha`、`yam`、`arx5`、`piperx`、`so101_nexarm`、`nexarm`、`franka`、`so101`）间直接切换。各机型的相机顺序、单位及标定要求见下方完整说明或查询 `GET /{robot}/metadata`（同时兼容原有 `/process_frame` 接口）。
 
 <details>
 <summary>查看完整 HTTP 请求、机型配置与响应参数说明</summary>

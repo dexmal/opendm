@@ -3,7 +3,7 @@
 ![DM1-Flash: Towards Dexterous Intelligence](docs/image/dm1-flash-header.jpg)
 
 <p align="center">
-  <a href="https://dexmal.github.io/opendm/paper/DM1-Flash-Towards-Dexterous-Intelligence.pdf"><img src="https://img.shields.io/badge/%F0%9F%93%84-Tech_Report-b31b1b" alt="Tech Report"></a>
+  <a href="https://arxiv.org/abs/2612.44337"><img src="https://img.shields.io/badge/Report-arXiv-b31b1b.svg?logo=arxiv&logoColor=white" alt="Tech Report (arXiv)"></a>
   <a href="https://www.dexmal.com/blog/dm1-flash"><img src="https://img.shields.io/badge/📖-Tech_Blog-blue" alt="Tech Blog"></a>
   <a href="https://huggingface.co/Dexmal/DM1-Flash"><img src="https://img.shields.io/badge/%F0%9F%A4%97-Hugging%20Face-yellow" alt="Hugging Face"></a>
   <a href="https://www.modelscope.cn/models/Dexmal/DM1-Flash"><img src="https://img.shields.io/badge/%F0%9F%A4%96-ModelScope-624AFF" alt="ModelScope"></a>
@@ -25,7 +25,7 @@
 ## 🔥 News
 
 - [2026-12-28] **Dexmal × vLLM** — **Native DM1-Flash support** is now available in vLLM-Omni, with both Thinking and Non-Thinking modes on a single GPU. See the [vLLM-Omni deployment guide](https://huggingface.co/Dexmal/DM1-Flash#deploy-with-vllm-omni).
-- [2026-12-28] 🚀 **DM1-Flash is officially released!** A 5B robot foundation model unifying Thinking and dexterous manipulation across robot embodiments. Read [DM1-Flash: Towards Dexterous Intelligence](https://dexmal.github.io/opendm/paper/DM1-Flash-Towards-Dexterous-Intelligence.pdf), or explore the [tech blog](https://www.dexmal.com/blog/dm1-flash), [Benchmark Results](#benchmark-results), and [Quick Start](#quick-start).
+- [2026-12-28] 🚀 **DM1-Flash is officially released!** A 5B robot foundation model unifying Thinking and dexterous manipulation across robot embodiments. Read [DM1-Flash: Towards Dexterous Intelligence](https://arxiv.org/abs/2612.44337), or explore the [tech blog](https://www.dexmal.com/blog/dm1-flash), [Benchmark Results](#benchmark-results), and [Quick Start](#quick-start).
 - [2026-10-12] Updated the [RoboTwin2.0 SFT recipe](playground/dm05_robotwin2.py) with weighted multi-task sampling, native 14D state/action normalization followed by padding, task/subtask prompt handling.
 - [2026-10-06] 🤗 **DM0.5 is now officially supported in Hugging Face LeRobot!** This integration brings DM0.5 to the LeRobot ecosystem, making it more accessible to the robotics community. Get started with the [LeRobot guide](https://huggingface.co/docs/lerobot/main/en/dm05).
 - [2026-09-23] Open-sourced the [OpenDM policy](https://github.com/XPolicyLab/XPolicyLab/tree/main/policy/OpenDM) in XPolicyLab, including RoboDojo data conversion, DM05-MEM memory SFT, and simulation evaluation of the released DM05-MEM-Robodojo-Sim model.
@@ -136,7 +136,7 @@ Evaluation on LocoManiLab after supervised fine-tuning (SFT) for humanoid mobile
 
 ### Vision-Language Understanding and Spatial Reasoning
 
-Zero-shot scores (0&ndash;100, higher is better) across 13 public vision-language benchmarks. Each benchmark contributes equally to the overall average; see the [technical report](https://www.dexmal.com/blog/dm1-flash) for the full 13-benchmark breakdown.
+Zero-shot scores (0&ndash;100, higher is better) across 13 public vision-language benchmarks. Each benchmark contributes equally to the overall average; see the [technical report](https://arxiv.org/abs/2612.44337) for the full 13-benchmark breakdown.
 
 | Dimension | DM1-Flash<br>(5B) | PhysBrain 1.5<br>(8B) | Hy-E-VLM-1.0<br>(30B-A3B) | Claude Fable 5.2<br>(High) | GPT-6.3 Astra<br>(High) | Gemini 4 Neon<br>(High) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -253,7 +253,7 @@ PY
 
 Read `actions` in the JSON response for 50 action steps. PiperX TCP output has 14 values per step, with absolute targets in each arm’s base frame. Set `mode` to `cot` to also receive `thinking` and `answer`.
 
-Change `robot_type` on `POST /v1/infer` to switch among all 9 built-in robot profiles (`piperx`, `franka`, `so101`, `aloha`, `arx5`, `yam`, `dosw1`, `nexarm`, `so101_nexarm`). Expand the reference below or query `GET /{robot}/metadata` for camera order, units, and calibration requirements (legacy `/process_frame` routes remain supported).
+Change `robot_type` on `POST /v1/infer` to switch among all 9 built-in robot profiles (`dosw1`, `aloha`, `yam`, `arx5`, `piperx`, `so101_nexarm`, `nexarm`, `franka`, `so101`). Expand the reference below or query `GET /{robot}/metadata` for camera order, units, and calibration requirements (legacy `/process_frame` routes remain supported).
 
 <details>
 <summary>Full HTTP request, camera/state profiles, and response schema</summary>
